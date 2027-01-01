@@ -156,6 +156,85 @@ body:has(.studio)>header,body:has(.studio) #saveInfo,.studio .titleRow small,.st
 @keyframes drawArc{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
 @keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}}
 #book h1:focus{outline:none!important}.studio .sceneArea:has(.wheelBar){flex-direction:column}.studio .sceneArea:has(.wheelBar) #scene{width:100%}.studio .wheelBar{width:100%}.reader #scene:not(:has(svg)){overflow:auto}.reader .sample .board{margin:auto}
+body:has(.pages)>:is(header,#saveInfo,#notice,.profileBar),.pages [hidden],.pages .lightActions,.pages .references,.pages .museumGoal,.pages .museumEnd,.pages .taskCard,.pages #expand{display:none!important}
+body:has(.pages){margin:0!important}
+body main:has(.pages){width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+main .studio.pages{width:100%;margin:auto;padding:0 16px;position:relative;height:100dvh;max-width:880px;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;box-sizing:border-box}
+.pages #leavePage,.pages .crumb{position:absolute;right:6px;top:5px;z-index:4;width:40px;font-size:24px;padding:4px}
+.pages #sheet{max-width:730px;width:100%;text-align:center;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.5;font-size:18px}
+#sheet h1,#sheet h2{line-height:1.18;margin:0 auto 20px;letter-spacing:-.025em;text-wrap:balance}
+#sheet h1{font-size:clamp(32px,5vw,52px)}
+#sheet h2{font-size:clamp(22px,3.6vw,32px)}
+#sheet>p,#sheet #proof{max-width:60ch;margin:10px auto;line-height:1.55;white-space:pre-line;font-size:clamp(17px,2vw,21px);text-wrap:pretty;color:#ded6f3!important}
+.pages #pageFoot{display:flex;gap:14px;align-items:center;justify-content:center;padding:12px 0 clamp(18px,6vh,60px)}
+.pages #pageFoot:empty{padding:0}
+.pages #pageFoot .primary{min-width:180px;padding:14px 24px;font-size:17px}
+.pages #sheet .pick,#response form{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px auto}
+.pages .pick button{max-width:100%;font-size:17px;white-space:normal}
+.pages .pick button[aria-pressed=true]{background:#c7afff!important;color:#211532!important}
+#sheet .noteBlock,#eq,#pairRead,#waveRead{color:#dac5ff;font-size:clamp(16px,2vw,21px);font-weight:650;white-space:pre-line;margin:18px auto;line-height:1.5}
+#sheet .noteBlock{border-radius:16px;padding:18px;background:#28203f;width:fit-content;max-width:100%;font-size:clamp(19px,2.6vw,27px)}
+.pages #scene,.pages .sceneArea,.pages .stageLeft{min-height:0!important}
+.pages #sheet svg:not(.bead svg){display:block;max-width:100%;max-height:36dvh!important;margin:auto}
+.pages #sheet .sceneArea,.pages #sheet .knobs,.pages #sheet .readout{padding:6px}
+.pages #sheet .control input[type=range]{min-width:60px}
+.pages #sheet .control{flex:1 1 180px;min-width:0}
+.pages .stageGrid{margin:0 auto!important}
+.pages .stageLeft{width:100%}
+.pages #sheet .sceneArea{flex-direction:column}
+.pages #scene{width:100%}
+.pages #sheet .knobs .control label{gap:5px}
+.pages #sheet .intro{font-size:16px!important}
+.pages #sheet .pairTable>div{display:flex;justify-content:center;gap:19px;align-items:center;margin:12px 0}
+.pages .pairDots{display:flex;justify-content:center;gap:5px;margin:14px auto;flex-wrap:nowrap}
+.pages .pairTable .pairDots{margin:0}
+.pairDots i{width:clamp(14px,3vw,24px);aspect-ratio:1;border-radius:50%;background:#77debf}
+.pairDots i.gold,.stars{background:#ffc377}
+.pairDots .emptyDot{background:transparent;border:2px solid #81769e}
+.stars{color:#ffc377;background:none;letter-spacing:.1em;font-size:38px}
+#response #entry{width:min(190px,52%);font-size:20px;text-align:center;padding:10px;border:2px solid #655885;border-radius:13px;background:#221c33;color:white}
+#response .right{color:#74e7c5;font-weight:750}
+#response .wrong{color:#ffc387;font-weight:750}
+#still{pointer-events:none;margin-bottom:14px}
+#still:empty{display:none}
+#still svg{width:80%}
+#still text{text-anchor:middle;font-size:20px;fill:#f7f2ff}
+#still .cartA text:nth-last-child(2),#still .cartB text{fill:#151427}
+#sheet #waveX{width:60%;vertical-align:middle}
+#sheet .polyArt{width:100%}
+#sheet #board{margin:auto}
+.pages #board .board{max-width:100%}
+@media(max-width:520px){.pages .pairTable .pairDots{gap:2px}.pages .pairTable b{font-size:15px}.pages .pairTable>div{gap:7px!important}.pages .pairTable i{width:12px}.pages #sheet{font-size:16px}.pages #sheet .control{flex-basis:100%}.pages #sheet .pick button{padding:9px}.pages #sheet #still svg{width:100%}}
+@media(prefers-reduced-motion:no-preference){
+#sheet>h1,#sheet>h2,#sheet>p,#proof,.playing .noteBlock,.playing .gold,.playing .polyArt,.playing .radianWheel{animation:pageIn .3s ease both}
+.playing .cartA{animation:impact .9s linear both}.playing .cartB{animation:roll .9s linear both}.playing.reverse .cartA{animation:reverseCart .9s linear both}
+@keyframes impact{0%{transform:translateX(0)}70%{transform:translateX(128px)}100%{transform:translateX(165px)}}
+@keyframes roll{0%,70%{transform:translateX(0)}100%{transform:translateX(37px)}}
+@keyframes reverseCart{from{transform:translateX(290px)}to{transform:none}}
+}
+main .studio.pages:focus{outline:0!important}
+.pages.pageLab .lightActions{display:flex!important;flex-wrap:wrap}
+.pages.pageLab .stageGrid,.pages.pageLab .stageLeft{min-width:0!important}
+.pages #sheet .wheelBar{flex-wrap:wrap}
+.pages #sheet #still:not(.playing) *{transition:none!important;animation:none!important}
+.pages #sheet #still.playing .bead{transition:none!important}
+.pages #sheet #proof{font-size:17px}
+.pages #sheet #proof:not(:empty){animation:pageIn .2s both}
+#sheet .pick button{line-height:1.35}
+main .pages #sheet .noteBlock{white-space:pre-line}
+@media(max-height:700px){.pages #pageFoot{padding:6px 0 10px}.pages #sheet svg:not(.bead svg){max-height:30dvh!important}.pages #sheet>p{font-size:16px;margin:6px auto}}
+@media(prefers-reduced-motion:reduce){.pages #sheet #proof:not(:empty){animation:none}}
+
+#still .paths{display:flex;gap:1em;justify-content:center}
+#still .paths i{height:10px;width:40px;border-radius:15px;background:#796d9b}
+#still .paths i.match{background:#80e3c6}
+#still .paths i.dim{opacity:.28}
+@media(prefers-reduced-motion:no-preference){#still .paths .match{animation:pageIn .5s both}#still .travel{stroke-dasharray:520;animation:markMove 1.2s both}@keyframes markMove{from{stroke-dashoffset:520}to{stroke-dashoffset:0}}}
+main .pages{overflow:clip}
+.pages .stageLeft{max-width:100%}
+.pages #sheet{box-sizing:border-box}
+.pages #sheet .stageGrid{max-width:100%}
+.pages #sheet #board .board{width:min(370px,100%)}
 </style>
 <div id="notice"></div><header><div><button class="brand" onclick="home()"><svg width="36" height="36" viewBox="0 0 36 36" fill="#fa6326"><rect x="2" y="2" width="32" height="32" rx="11"/><path d="M12 26V10H20A6 6 0 0 1 20 22H12" fill="none" stroke="#f7f8f0" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="27" r="2.6" fill="#f3c587"/></svg>Pit</button><nav></nav><div class="flex"><select id="pitLanguage" aria-label="Language / Dil" title="Language / Dil"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option></select><span class="streak"><svg width="22" height="24" viewBox="0 0 24 26"><path fill="#fc6628" d="M4 9Q4 14 7 13Q14 7 11 1Q19 4 18 12L21 9Q27 24 12 25Q-1 24 4 9"/><path fill="#ffd45b" d="M12 14Q4 23 12 24Q19 23 12 14"/></svg> <span id="days"></span></span><span id="mascot"></span></div></div></header><div data-verbatim style="text-align:right;padding:5px 4%;font-size:13px;color:#315f56" id="saveInfo" role="status">…</div><main></main>
 <script>
@@ -261,7 +340,7 @@ function rememberQuiz(){
  save()
 }
 function resumePit(id){
- learn(id)
+ turnPage(id,marks(id).page||0)
 }
 function day(date=new Date()){return [date.getFullYear(),date.getMonth()+1,date.getDate()].join('-')}
 function week(date=new Date()){date.setDate(date.getDate()-(date.getDay()+6)%7);return day(date)}
@@ -300,7 +379,7 @@ function profileBar(){
 }
 function home(){
  const current=lessons[data.current],first=groups[0].list.find(l=>!done(l))
- const next=first&&current?.group!==groups[0]?first:current&&!done(current)?current:route.find(l=>!done(l))||lessons[0]
+ const next=current&&data.started===current.id?current:first&&current?.group!==groups[0]?first:current&&!done(current)?current:route.find(l=>!done(l))||lessons[0]
  show(0,profileBar()+`<section class="hero"><div class="label">${data.done.length||data.started===next.id?'Continue learning':'Start here'} · ${next.group.subject}</div><h1>${next.group.name}</h1><p>Lesson ${next.group.list.indexOf(next)+1} of ${next.group.list.length} &nbsp;·&nbsp; ${next.name}</p><button class="primary" onclick="resumePit(${next.id})">${data.started===next.id?'Resume':'Start'} lesson ${icon(4)}</button>${next.group.id===0?'<button class="flashLink" onclick="flash()">Flash recall</button>':''}${next.group.id===0?art():`<div class="art center" style="font:bold 120px/2 Georgia;color:#c05624">${next.group.symbol}</div>`}<div class="heroBot">${bot()}</div></section>${daily()}${today()}<div class="flex space pathHead"><h2>Learning path</h2><button onclick="guideList()">Worked examples</button><button onclick="library()">Browse all lessons →</button></div><div id="list"></div>`)
  if(data.done.length===lessons.length)document.querySelector('.hero').innerHTML='<h1>All lessons complete</h1><button class=primary onclick=review()>Weekly review →</button>';catalog(subjects.indexOf(selected))
 }
@@ -424,11 +503,6 @@ function checks(id){
  ask()
 }
 let session
-function test(id){
- if(preview){previewTest(id);return}
- session={kind:'test',id,items:groups[id].list.map(l=>[l.id,Math.floor(Math.random()*l.questions.length)]),pos:0,score:0,miss:[]}
- ask()
-}
 function review(){
  let r=data.review
  if(r?.week!==week())r=null
@@ -440,6 +514,17 @@ function beginReview(){
 }
 function missed(s){return s.miss.map(id=>`<button class="choice" onclick="learn(${id})">Revisit ${lessons[id].name} →</button>`).join('')}
 function ask(){
+ if(['review','recall'].includes(session.kind)){
+ const s=session,[id,qi,cycle]=s.items[s.pos],l=lessons[id]
+ const generated=cycle==null?null:practiceVersion(l,id+cycle)
+ const variant=generated&&!generated[0].includes('~')?{title:localText(generated[0]),answer:String(generated[1]),why:localText(generated[2]||l.body)}:null
+ return checkCard(l,qi===1?2:qi===2?1:0,ok=>{
+ if(ok)s.score++;else if(!s.miss.includes(id))s.miss.push(id)
+ scheduleRecall(id,ok,qi);s.pos++
+ if(s.pos===s.items.length)complete()
+ record()
+ },()=>{if(s.pos<s.items.length)ask();else advance()},s.kind==='review'?review:practice,variant)
+ }
  let s=session,[id,q]=s.items[s.pos],l=lessons[id], [prompt,answer,reason]=resolveQuestion(s)
  let [title,...options]=prompt.split('~')
  let beads=s.kind==='lesson'&&id<6
@@ -458,7 +543,7 @@ function ask(){
  }
  if(value!==answer){
  s.tried=true;rememberQuiz();save()
- msg.innerHTML=`<div class="feedback">Try again. ${s.kind==='drill'?esc(s.items[s.pos][2]||'Break the problem into smaller steps.'):esc(reason||feedback(l,value,answer,q))}<details><summary>Show answer</summary>${esc(answer)}</details></div>`
+ msg.innerHTML=`<div class="feedback">Try again. ${s.kind==='drill'?esc(s.items[s.pos][2]||'Break the problem into smaller steps.'):esc(reason||feedback(l,value,answer,q))}</div>`
  return
  }
  s.accepted=true
@@ -1148,62 +1233,577 @@ function lessonWords(l){
  const intro=chunks[0].length<65?context+' '+chunks[0]:chunks[0]
  return [intro,chunks.slice(1).join(' ')|| (brief!==body?body:tr(l.group.desc))]
 }
-function lessonIntro(id,story=false){
- const l=lessons[id],m=models[id]
- selected=l.group.subject;data.current=id;data.started=id;save()
- show(0,'<article class="studio reader">'+navigation(l)+'<div id="book" data-verbatim></div></article>')
- const box=get('book')
- box.refresh=()=>lessonIntro(id,story)
- const tr=s=>turkish?trLine(String(s)):String(s)
- const words=lessonWords(l)
- box.innerHTML='<h1 tabindex="-1">'+esc(tr(l.name))+'</h1><p>'+esc(words[+story])+'</p>'+(story?'<div class="sample"><div id="scene" inert></div><div id="caption"></div></div>':'')+'<footer>'+(story?'<button id="previous" class="plain">'+say('Back','Geri')+'</button>':'')+'<button class="primary" id="continue">'+(story?say('Open simulation','Simülasyonu aç'):say('Continue','Devam et'))+' →</button></footer>'
- box.querySelector('h1').focus({preventScroll:true})
- get('continue').onclick=()=>story?experiment(id):lessonIntro(id,true)
- if(!story)return
- get('previous').onclick=()=>lessonIntro(id)
- const scene=get('scene'),caption=get('caption')
- if(l.museum){
- scene.innerHTML='<div class="wheelStory">'+['A','D','U'].map(a=>'<span>'+a+'</span>').join('')+'</div>'
- caption.textContent=tr(l.museum.why);return
+const localText=s=>turkish?trLine(String(s)):String(s)
+const neatPit=n=>String(n).replace(/-?\d+\.\d{5,}/g,x=>String(roundTo(+x)))
+const friends=id=>[3,4,5,210].includes(id)
+function flowTitle(l){
+ return l.id===4?say('Friends of ten · Carry','Ona tamamlama · Elde'):l.id===5?say('Friends of ten · Borrow','Ona tamamlama · Onluk bozma'):localText(l.name)
+}
+function readerShell(content,back,next,leave=library){
+ show(0,`<article class="studio pages"><button id="leavePage" aria-label="${say('Exit','Çık')}" class="plain">×</button><section id="sheet" data-verbatim>${content}</section><footer data-verbatim id="pageFoot"></footer></article>`)
+ get('leavePage').onclick=leave
+ pageFoot(back,next)
+}
+function pageFoot(back,next){
+ const foot=get('pageFoot')
+ foot.innerHTML=(back?`<button class="plain" id="prevPage" aria-label="${say('Back','Geri')}">←</button>`:'')+(next?`<button class="primary" id="nextPage">${say('Continue','Devam et')}　→</button>`:'')
+ if(next)get('nextPage').onclick=next
+ if(back)get('prevPage').onclick=back
+ const page=foot.closest('.pages'),sheet=get('sheet')
+ page.tabIndex=-1;page.focus({preventScroll:true})
+ function fit(){
+ if(!page.isConnected)return observer.disconnect()
+ const scale=Math.min(1,(page.clientHeight-foot.offsetHeight-28)/(sheet.offsetHeight||1))
+ sheet.style.transform='scale('+Math.max(.65,scale)+')'
  }
- const beads=m.kind==='beads'
- const v=beads?[id===0?2:m.start]:m.controls.map(c=>c.value)
- if(beads)scene.innerHTML='<div id="board"></div>'
- if(l.cryptoLab)scene.insertAdjacentHTML('afterend','<div hidden><div class="control"><input id="param0"></div></div>')
- const paint=l.cryptoLab?mountCrypto(scene,l):m.kind==='lamp'?mountBench(scene,id,v,()=>{}):null
- function frame(n){
- const a=v.slice(),c=m.controls[0]
- if(n&&beads)a[0]=id===0?7:Math.min(999,a[0]+1)
- else if(n&&c){
- const delta=c.step*Math.max(1,Math.round((c.max-c.min)/c.step/5))
- a[0]=roundTo(a[0]+delta<=c.max?a[0]+delta:a[0]-delta)
- }
- if(id===32)a[0]=n?180:57.3
- if(l.cryptoLab)a[0]=n
- if(beads){
- board(a[0],true)
- caption.textContent=id===0?(n?say('5 + 2 = 7. The upper bead adds five.','5 + 2 = 7. Üst boncuk beş ekler.'):say('Two lower beads touch the stack. That makes 2.','Alttaki iki boncuk çizgiye yaslanır. Değer 2 olur.')):a[0]+' = '+Math.floor(a[0]/100)+' × 100 + '+Math.floor(a[0]/10)%10+' × 10 + '+a[0]%10
+ const observer=new ResizeObserver(fit)
+ observer.observe(sheet);observer.observe(page);observer.observe(foot);fit()
+}
+function readPage(title,words,art=''){
+ return `<h2>${esc(title)}</h2><p>${esc(words)}</p>${art}`
+}
+function noteBlock(s){return `<div class="noteBlock">${esc(s)}</div>`}
+function marks(id){return data.chapterPages?.[id]||{page:0,hits:[]}}
+function learn(id){return turnPage(id,0)}
+function turnPage(id,page){
+ const l=lessons[id],m=models[id],g=l.group
+ selected=g.subject;data.current=id;data.started=id;data.chapterPages??={}
+ const state=data.chapterPages[id]=page===0?{page:0,hits:[]}:marks(id)
+ state.page=page;save()
+ const go=p=>turnPage(id,p),next=()=>go(page+1),back=()=>go(page-([4,7].includes(page)?2:1))
+ const sheet=html=>readerShell(html,back,next)
+ const title=flowTitle(l)
+ if(!page)return readerShell(`<h1>${esc(title)}</h1>`,null,next)
+ if(page===10){
+ const score=state.hits.filter(Boolean).length
+ if(!data.done.includes(id))data.done.push(id)
+ data.explored??=[];if(!data.explored.includes(id))data.explored.push(id)
+ data.quizzes??={};data.quizzes[id]=null
+ scheduleRecall(id,score===3,1)
+ data.started=null;data.current=successor(id)?.id??null;record()
+ const ready=g.list.every(done),n=successor(id)
+ readerShell(`<div class="stars">${state.hits.map(hit=>hit?'★':'☆').join(' ')}</div><h2>${esc(title)}</h2><p>${score} / 3 ${say('on the first try','ilk denemede doğru')}</p><div class="pick">${ready?`<button class="primary" onclick="test(${g.id})">${say('Chapter test','Bölüm testi')} →</button>`:''}${n?`<button id="following" onclick="learn(${n.id})">${say('Next lesson','Sonraki ders')} →</button>`:''}<button onclick="learn(${id})">${say('Repeat lesson','Tekrar çalış')}</button></div>`,null,null)
  return
  }
- const [result,why,,p]=m.run(...a)
- if(paint)paint(l.cryptoLab?n:a)
- else scene.innerHTML=id===32?radPicture(a[0]):id===26?splitTriangle(a):l.prep?prepDraw(...p).svg:illustration(id,m.kind,a,p)||customScene(id,m.kind,a,p,n*.65)
- const [summary,detail]=meaning(id,a,result,why,p)
- caption.textContent=id===32?(n?say('Half a turn covers about 18.85 units. Divide by 6 to get π radians.','Yarım tur yaklaşık 18,85 birimdir. 6’ya bölünce π radyan elde edilir.'):say('The gold arc is as long as the green radius. 6 ÷ 6 = 1 radian.','Altın renkli yay ile yeşil yarıçap eşit uzunlukta. 6 ÷ 6 = 1 radyan.')):(c&&!l.cryptoLab?tr(c.name)+' '+a[0]+' → ':'')+tr(summary)+' · '+tr(detail)
+ if(page%3===0){
+ const q=page/3-1
+ return checkCard(l,q,(correct)=>{if(state.hits[q]===undefined)state.hits[q]=correct;state.page=page+1;save()},next)
  }
- frame(0)
- let n=0
- const toggle=document.createElement('button')
- toggle.className='swapExample'
- function flip(){if(!box.isConnected)return;n=1-n;frame(n);toggle.textContent=n?say('← First example','← İlk örnek'):say('Second example →','İkinci örnek →')}
- toggle.textContent=say('Second example →','İkinci örnek →')
- caption.after(toggle)
- if(id===263){scene.removeAttribute('inert');scene.style.setProperty('pointer-events','auto','important');scene.onclick=()=>toggle.click()}
- let timer
- toggle.onclick=()=>{clearTimeout(timer);flip()}
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setTimeout(flip,3200)
+ if(friends(id))return friendPage(id,page,sheet)
+ if(id===44)return taylorPage(page,sheet)
+ const [intro,more]=lessonWords(l),body=localText(l.body)
+ if(page===1){
+ const opening=id===0||id===32||id===263?intro:body
+ return sheet(readPage(title,opening))
+ }
+ if(page===2||page===8){
+ const goal=page===8?localText(m.goal):id===32||id===0||id===263?more:concepts[id]?.[0]?localText(concepts[id][0]):m.controls.length&&!l.cryptoLab?say('Explore how the result changes as you adjust ','Şu ayarı değiştirerek sonucun nasıl değiştiğini izle — ')+m.controls.map(c=>localText(c.name)).join(' · ')+'.':localText(m.goal)
+ return pageLab(l,goal,back,next,page)
+ }
+ const guide=ground.guides[lessonGuide.get(id)]
+ const parts=guide?.parts||[]
+ const lines=i=>parts[i]?.map(s=>localText(s).replaceAll('|',' · ')).join('\n')
+ const context=lessonContexts[g.id]?.split('|')[Number(turkish)]||localText(g.desc)
+ if(page===4){
+ if(id===32)return sheet(readPage(say('From degrees to radians','Dereceden radyana'),body,radPicture(90)))
+ if(parts.length)return sheet(readPage(localText(guide.title),lines(0).slice(0,500)))
+ const a=modelPair(l)?.[0]
+ return sheet(readPage(say('Why it works','Nasıl çalışır'),more!==body&&more.length>30?more:context,a?noteBlock(settings(l,a)+' → '+outputs(l,a).join('\n')):noteBlock(localText(l.museum?.why||l.questions[0][2]||body))))
+ }
+ if(page===5){
+ if(m.kind==='beads'){
+ const start=({0:3,1:123,2:21,6:64,7:19,211:99})[id]??m.start
+ const end=({0:8,1:132,2:23,6:14,7:25,211:100})[id]??start+1
+ sheet(readPage(say('Watch the rods','Çubukları izle'),say('Switch between these numbers. Notice which beads cross the gap.','Bu iki sayı arasında geçiş yap. Hangi boncukların yer değiştirdiğini izle.'),rack()+'<div class="pick"><button>'+start+'</button><button>'+end+'</button></div>'))
+ fillRack(start);main.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>fillRack(+b.textContent));return
+ }
+ if(!modelPair(l))return pageLab(l,localText(l.questions[0][2]||body),back,next,page)
+ return comparison(l,sheet)
+ }
+ if(id===32)return sheet(readPage(say('Turn an angle into distance','Açıdan uzaklığa'),say('One radian covers one radius along the rim. At a radius of 5, two radians cover 5 + 5 units. Multiply the radius by the angle in radians to find the arc length.','Bir radyan çemberde bir yarıçaplık yol alır. Yarıçap 5 ise iki radyan 5 + 5 birimdir. Yay uzunluğu için yarıçapı radyan cinsinden açıyla çarp.'),noteBlock('s = r × θ')))
+ const extra=parts.length>1?lines(parts.length-1):null
+ const example=modelPair(l)?.[1]
+ sheet(readPage(extra?localText(guide.title):say('Putting it together','Birleştirelim'),extra?.slice(0,520)|| (body===more?context:more),!extra&&example?noteBlock(settings(l,example)+' → '+outputs(l,example).join('\n')):''))
 }
-function learn(id){lessonIntro(id)}
+function pageLab(l,prompt,back,next,page){
+ experiment(l.id)
+ const stage=main.querySelector('.studio')
+ stage.classList.add('pages','pageLab')
+ const el=document.createElement('section')
+ el.id='sheet'
+ const caption=document.createElement('p')
+ caption.dataset.verbatim='';caption.textContent=prompt
+ el.append(caption)
+ const grid=stage.querySelector('.stageGrid,#exhibit')
+ el.append(grid)
+ for(const node of grid.querySelectorAll('.taskCard,.museumEnd,.references,.museumGoal,#expand'))node.hidden=true
+ const crumb=stage.querySelector('.crumb')
+ stage.replaceChildren(crumb,el)
+ stage.insertAdjacentHTML('beforeend','<footer data-verbatim id="pageFoot"></footer>')
+ if(l.museum)stage.classList.add('guidedMuseum')
+ pageFoot(back,next)
+}
+function outputs(l,a){
+ const m=models[l.id],[r,w,,p]=m.run(...a)
+ return meaning(l.id,a,r,w,p).map(x=>localText(neatPit(x||'')))
+}
+function settings(l,a){
+ return models[l.id].controls.map((c,i)=>localText(c.name)+' = '+neatPit(a[i])).join('   ·   ')
+}
+function modelPair(l){
+ if(l.museum||l.cryptoLab)return null
+ const m=models[l.id],v=m.controls.map(c=>c.value)
+ if(m.kind==='beads')return null
+ for(let i=0;i<v.length;i++){
+ const c=m.controls[i]
+ for(let t of [.7,.25,1,0,.5]){
+ const u=v.slice();u[i]=roundTo(c.min+c.step*Math.round(t*(c.max-c.min)/c.step))
+ const r=outputs(l,v)[0],s=outputs(l,u)[0]
+ if(r&&s&&s!==r&&!/NaN|undefined|Infinity/.test(r+s))return [v,u,i]
+ }
+ }
+ return null
+}
+function viewModel(l,a,t){
+ const id=l.id,m=models[id],p=m.run(...a)[3]
+ if(id===32)return radPicture(a[0])
+ return id===26?splitTriangle(a):l.prep?prepDraw(...p).svg:illustration(id,m.kind,a,p)||customScene(id,m.kind,a,p,t)
+}
+function comparison(l,sheet){
+ const [a,b,i]=modelPair(l),m=models[l.id],c=m.controls[i]
+ sheet(readPage(say('Change one thing','Tek bir şeyi değiştir'),say('Switch between the two settings. Watch what changes and what stays the same.','İki ayar arasında geçiş yap. Neyin değiştiğine ve neyin aynı kaldığına dikkat et.'),
+ `<div class="pick">${[a,b].map(v=>`<button>${esc(localText(c.name))} ${v[i]}</button>`).join('')}</div><div id="scene" inert></div><div id="pairRead"></div>`))
+ const scene=get('scene'),paint=m.kind==='lamp'?mountBench(scene,l.id,a,()=>{}):null
+ const buttons=main.querySelectorAll('.pick button')
+ function draw(v){
+ buttons.forEach((btn,k)=>btn.setAttribute('aria-pressed',String(v===[a,b][k])))
+ if(paint)paint(v);else scene.innerHTML=viewModel(l,v,.55)
+ get('pairRead').textContent=outputs(l,v).filter(Boolean).join(' · ')
+ }
+ buttons.forEach((btn,k)=>btn.onclick=()=>draw([a,b][k]));draw(a)
+}
+function rack(v){
+ return `<div id="board"></div>`
+}
+function fillRack(v){
+ const old=[...document.querySelectorAll('#board .bead')].map(b=>parseFloat(b.style.top))
+ board(v,true)
+ if(old.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('#board .bead').forEach((b,i)=>{const offset=old[i]-parseFloat(b.style.top);if(offset)b.animate([{translate:'0 '+offset+'px'},{translate:'0 0'}],{duration:410,easing:'ease-in-out'})})
+}
+function friendPage(id,page,sheet){
+ const n=[3,210].includes(id)?5:10,sub=id===5||id===210,s=sub?'−':'+',op=sub?'+':'−'
+ const start=({3:4,4:8,5:12,210:7})[id],add=({3:3,4:7,5:8,210:4})[id],gap=n-add
+ const title=n===5?say('Friends of five','Beşe tamamlayanlar'):say('Friends of ten','Ona tamamlayanlar')
+ const dots=k=>`<div class="pairDots">${Array.from({length:n},(_,j)=>`<i class="${j<k?'mint':'gold'}"></i>`).join('')}</div>`
+ if(page===1)return sheet(readPage(title,say(`Two numbers are friends of ${n} when they fill exactly ${n} spaces together. Order doesn’t matter. Read each row in both directions.`, `Toplamı ${n} olan iki sayı birbirini ${n}’e tamamlar. Sıra önemli değil. Her satırı iki yönde de oku.`),`<div class="pairTable">${Array.from({length:Math.floor(n/2)},(_,j)=>`<div>${dots(j+1)}<b>${j+1} + ${n-j-1} = ${n}</b></div>`).join('')}</div>`))
+ if(page===2){
+ sheet(readPage(say('Fill the gaps','Boşlukları doldur'),say(`Pick the first number. Count the gold dots left over. That’s its friend.`, `İlk sayıyı seç. Kalan sarı noktaları say. İşte onu tamamlayan sayı.`),`<div id="pairView"></div><div class="pick">${Array.from({length:n-1},(_,i)=>`<button>${i+1}</button>`).join('')}</div>`))
+ const buttons=main.querySelectorAll('.pick button')
+ const draw=k=>{get('pairView').innerHTML=dots(k)+noteBlock(k+' + '+(n-k)+' = '+n);buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i+1)))}
+ buttons.forEach((b,i)=>b.onclick=()=>draw(i+1));draw(add);return
+ }
+ const trade=n===5?say('The upper bead on the ones rod is worth five. A lower bead is worth one.','Birler çubuğundaki üst boncuk beş, her alt boncuk bir değerindedir.'):say('One lower bead on the tens rod is worth ten ones. Moving it changes the number by ten.','Onlar çubuğundaki bir alt boncuk on birlik değerindedir. Onu hareket ettirmek sayıyı on değiştirir.')
+ const explain=sub?say(`Removing ${n} takes away ${gap} too many. Add ${gap} back and you’ve removed exactly ${add}.`,`${n} çıkarınca ${gap} fazla çıkarmış olursun. ${gap} geri ekleyince tam ${add} çıkarırsın.`):say(`Adding ${n} gives you ${gap} too many. Take ${gap} back and you’ve added exactly ${add}.`,`${n} ekleyince ${gap} fazla eklemiş olursun. ${gap} geri alırsan tam ${add} eklemiş olursun.`)
+ if(page===4)return sheet(readPage(`${start} ${s} ${add}`,trade+' '+explain,noteBlock(`${s}${add} = ${s}${n} ${op} ${gap}`)))
+ if(page===5){
+ const seq=[start,start+(sub?-n:n),start+(sub?-add:add)]
+ sheet(readPage(say('Follow the trade','Değişimi izle'),explain,rack()+`<div id="eq"></div><div class="pick">${[say('Start','Başla'),s+n,op+gap].map(t=>`<button>${t}</button>`).join('')}</div>`))
+ const btns=main.querySelectorAll('.pick button')
+ function draw(i){fillRack(seq[i]);btns.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));get('eq').textContent=[String(start),`${start} ${s} ${n} = ${seq[1]}`,`${start} ${s} ${n} ${op} ${gap} = ${seq[2]}`][i]}
+ btns.forEach((b,k)=>b.onclick=()=>draw(k));draw(0);return
+ }
+ if(page===7)return sheet(readPage(say('See it in your head','Zihninde canlandır'),say(`Picture ${start}. Think “${add} and ${gap} make ${n}.” Imagine the ${n===10?'tens rod':'upper bead'} moving first, then the ones moving the opposite way. Check by reversing the two moves.`,`${start} sayısını gözünde canlandır. “${add} ile ${gap} toplamı ${n}.” Önce ${n===10?'onlar çubuğunun':'üst boncuğun'}, sonra birliklerin ters yönde hareketini düşün. İki hamleyi geri alarak kontrol et.`),dots(add)+noteBlock(`${start} ${s} ${add} = ${start} ${s} ${n} ${op} ${gap}`)))
+ const goal=start+(sub?-add:add)
+ sheet(readPage(`${start} ${s} ${add}`,say('Move the beads yourself. Start with the large move, then correct the extra ones.','Boncukları kendin hareket ettir. Önce büyük hamleyi yap, sonra fazla birlikleri düzelt.'),rack()+`<p id="tradeState"></p>`))
+ onBeadChange=v=>get('tradeState').textContent=v===goal?say('Exactly! Try undoing both moves.','Doğru! Şimdi iki hamleyi geri al.'):v===start+(sub?-n:n)?op+' '+gap:s+' '+n
+ board(start)
+}
+function polyValue(mode,x,k){
+ let value=0,p=1
+ for(let j=0;j<=k;j++){
+ if(j)p*=x/j
+ if(mode===2)value+=p
+ else if(j%2===mode)value+=p*(Math.floor(j/2)%2?-1:1)
+ }
+ return value
+}
+function waveArt(mode,k,x,hide=false){
+ const f=[Math.cos,Math.sin,Math.exp][mode],scale=mode===2?130:67,py=y=>150-58*y
+ const path=fn=>Array.from({length:321},(_,i)=>{let a=(i-160)*2/scale;return(i?'L':'M')+(i*2)+' '+Math.max(-500,Math.min(700,py(fn(a))))}).join('')
+ return `<svg viewBox="0 0 640 300" class="polyArt"><path d="M0 150H640M320 0V300" stroke="#867b9b" stroke-width="2"/>${[-2,-1,1,2].map(j=>`<text x="${320+j*scale}" y="177" fill="#cebcec" font-size="18">${j}</text>`).join('')}<path d="${path(f)}" fill="none" stroke="#72e5ca" stroke-width="5"/>${hide?'':`<path d="${path(a=>polyValue(mode,a,k))}" stroke="#ffc184" stroke-width="4" stroke-dasharray="10 6" fill="none"/><path d="M${320+x*scale} 150V${py(f(x))}" stroke="#d1b0ff" stroke-width="3"/><circle cx="${320+x*scale}" cy="${py(f(x))}" r="7" fill="#72e5ca"/><circle cx="${320+x*scale}" cy="${py(polyValue(mode,x,k))}" r="6" fill="#ffc184"/>`}</svg>`
+}
+function taylorPage(page,sheet){
+ if(page===1)return sheet(readPage(say('Build a wave from powers','Kuvvetlerden dalga oluştur'),say('A Taylor polynomial copies a function near one point. At zero, copy its height first, then its slope, then its bending. Each power matches one more derivative. Cosine starts at height 1 at x = 0.','Taylor polinomu bir fonksiyonu bir noktanın yakınında taklit eder. Sıfırdaki yüksekliğini, eğimini ve sonra kıvrımını kopyalarız. Her kuvvet bir türevi daha eşleştirir. Kosinüs x = 0 noktasında 1 yüksekliğinden başlar.'),noteBlock('f(0) + f′(0)x + f″(0)x²/2 + …')))
+ if(page===4)return sheet(readPage(say('Why the wave bends','Dalga neden kıvrılır'),say('Cosine starts at height 1 with a flat top. Subtract x²/2 to bend it down. The next term, x⁴/24, lifts the sides. Sine starts at 0 with slope 1, so its first term is x. Subtract x³/6 to bend that line.','Kosinüs 1 yüksekliğinde yatay başlar. x²/2 çıkarınca aşağı kıvrılır. x⁴/24 eklenince yanlar yükselir. Sinüs 0’da 1 eğimle başlar. İlk terim x olur. x³/6 çıkarınca doğru kıvrılır.'),noteBlock('cos x ≈ 1 − x²/2 + x⁴/24\nsin x ≈ x − x³/6 + x⁵/120')))
+ if(page===7)return sheet(readPage(say('Where the 2 comes from','2 nereden gelir'),say('The second derivative of x² is 2. Dividing by 2 cancels that factor. For eˣ every derivative at zero equals 1. At x = 0.4 the first three terms give 1 + 0.4 + 0.08.','x² ifadesinin ikinci türevi 2’dir. 2’ye bölmek bu çarpanı dengeler. eˣ için sıfırdaki tüm türevler 1 olur. x = 0,4 için ilk üç terim 1 + 0,4 + 0,08 verir.'),noteBlock('eˣ ≈ 1 + x + x²/2')))
+ let mode=page===2?0:page===5?1:2,k=page===2?0:mode,x=mode===2?.4:2
+ sheet(readPage(say('Trace the curve','Eğriyi izle'),say('Mint is the true curve. Gold is your polynomial. Add terms and move x to compare the two.','Yeşil gerçek eğri, sarı ise polinomun. Terim ekle ve x’i değiştirerek ikisini karşılaştır.'),`<div id="wavePlot"></div><b id="powerNote"></b><div class="pick"><button id="lessTerm">−</button><b id="termCount"></b><button id="moreTerm">+</button></div><label>x <input id="waveX" type="range" min="${mode===2?-1:-4}" max="${mode===2?1:4}" step=".05" value="${x}"></label><div id="waveRead"></div>`))
+ function draw(){
+ get('wavePlot').innerHTML=waveArt(mode,k,x)
+ get('powerNote').textContent=say('Newest term  ','Son terim  ')+(k===0?'1':k===1?'x':(mode!==2&&Math.floor(k/2)%2?'−':'+')+'x'+String(k).split('').map(j=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[j]).join('')+' / '+k+'!')
+ 
+ get('termCount').textContent=['cos x','sin x','eˣ'][mode]+' · '+say('degree ','derece ')+k
+ get('lessTerm').disabled=k<2&&mode!==2||k===0;get('moreTerm').disabled=k>=12
+ get('waveRead').textContent=`x = ${x}   ·   ${say('True','Gerçek')} ${roundTo([Math.cos,Math.sin,Math.exp][mode](x))}   ·   ${say('Estimate','Yaklaşık')} ${roundTo(polyValue(mode,x,k))}`
+ }
+ get('waveX').oninput=e=>{x=+e.target.value;draw()}
+ get('lessTerm').onclick=()=>{k-=mode===2?1:2;draw()}
+ get('moreTerm').onclick=()=>{k+=mode===2?1:2;draw()}
+ draw()
+}
+const workings=Object.fromEntries(`7:35 − 3 + 10|43 + 6 − 20
+8:80 + 24|60 + 42
+9:7 × 12 = 84|9 × 15 = 135
+10:5 × 16|6 × 2 + 1
+11:−8 + 3|24 − 30
+12:3/12 + 2/12|9/12 − 2/12
+13:15/45|2/3 × 5/4
+14:60 + 0.2 × 60|100 × 18/50
+15:72 ÷ 9 × 4|180 ÷ 2.5
+16:1/2³|12 + 9
+17:5 × 3 − 2|2 × 1 + 3
+18:4x = 24|3x = 12
+19:x < −2|2x ≥ 8
+20:(1 − 7) ÷ (5 − 2)|10 − 3 × 2
+21:3² + 1|f(1) = 2 → 2² + 1
+22:2x = 12 + 4|3x = 15 → y = 2 × 5
+23:180° − 40° − 75°|12 × 2²
+24:√(25 + 144)|√(6² + 8²)
+25:2 × 7|r = 5 → r²
+26:9 × 6 ÷ 2|3² × 4
+27:(x − 3)(x − 4) = 0|(x + 2)(x + 3) = 0
+28:2(x − 2)² = 0|(x − 4)(x + 2) = 0
+29:2⁵ = 32|4 × 3³
+30:4 − i²|√(36 + 64)
+31:3 + 7 × 4|2 × 3⁵
+32:90π/180 = π/2|s = rθ = 4 × 3
+33:3 ÷ √(3² + 4²)|cos(180°)
+34:√(1 − 0.6²)|2π/5
+35:x + 3 → 3 + 3|x + 1 → 0 + 1
+36:3 × 2²|8 × 1 − 3
+37:3 × 3² × 2|3 × 2² + 1
+38:14 − 2x = 0|0² + 4
+39:4² − 0²|(4³ − 1³)/3
+40:(5² − 1²)/2|(2² − 1²)/2
+41:0 − (−1)|3 × (0 − (−1))
+42:1/2 − 0|6/3 − 0
+43:3 ÷ (1 − 1/2)|1 ÷ (1 + 1/2)
+44:1 + 0.2 + 0.02|1 − 0.1 + 0.005
+45:3 × 2 + 4 × 5|6 + 2k = 0
+46:1 × 3 + 2 × 4|3 × 1 + 4 × (−2)
+47:2 × 4 − 1 × 3|k − 2 × 3 = 0
+48:(0,10) = 5 × (0,2)|−6 ÷ 2 = 3 ÷ (−1)
+49:2 × 2 × 3|2² + 2 × 3
+50:2 × 0 + 4 × 1|2 × 3/5 + 4 × 4/5
+51:(2²/2) × (3²/2)|1³/3 × 1
+52:3 + 2|1 − (−1)
+53:HT, TH → 2/4|5 × 4
+54:3 ÷ 20|3 ÷ 6
+55:0 × 0.7 + 10 × 0.3|(2² + 2²) ÷ 2
+56:12 ÷ √36|√4 = 2
+57:72 × 1000 ÷ 3600|−45 ÷ 9
+58:3 × 4|½ × 3 × 4²
+59:(17 − 5) ÷ 3|6 × 2
+60:½ × 4 × 3²|2 × 10 × 3
+61:(2 × 6 + 1 × 0) ÷ 3|3 × (−2)
+62:5 × 4 × 3|80 ÷ (10 × 2)
+63:8 × 3|1 ÷ 50
+64:300 ÷ 1.5|θᵣ = θᵢ = 35°
+65:2 × 7|1 × 3 × 2
+66:14 − 6|12 − 2
+67:8 − 7|Na → 2, 8, 1
+68:2 × 2|2 × 3 ÷ 2
+69:6 ÷ 2|N₂ + 3H₂ → 2NH₃
+70:54 ÷ 18|4 × 2
+71:0.3 ÷ 0.6|−log₁₀(10⁻⁴)
+80:5000 × 0.1²|300 × 0.2
+82:1000 × 3 ÷ 1000|5 ÷ 0.01
+83:1 ÷ (1/100 + 1/300)|200 + 75
+85:(5 − 2) × 0.01 × 1000|(5 − 2) ÷ 0.005
+90:11₂ → 1|10₂ → 1
+102:1 → 3 → 5 → 7|7 + 2 ≥ 8
+104:x ← 8|8 + 3
+105:r = x → 5 + 4|y ← 5, x ← 9
+106:[2, 4, 6]|0 + 2 + 4 + 6
+115:2 ×, 2 +|6 + 20 + 6
+121:2 × 0.75 + 10 × 0.25|1 ÷ 4
+125:[3, 5, 7] → [2]|3 → 3
+132:3 + 8 + 5|[0] = 3 → [1] = 8
+167:3 + 2 × 4|(19 − 3) ÷ 2
+217:6 ÷ (6 + 4)|8 ÷ 10
+244:2x = 12|3x = 9
+72:0.6 ÷ 0.2|4 × 0.5
+73:6 × 2² ÷ 2³|
+75:3 × 6|
+76:45 ÷ 3|12 − 1
+77:aa → 1/4|Aa, aA → 2/4
+78:|35 − 20
+79:70 × 60|
+81:12 ÷ 4|
+84:6 × 2/3|2 kΩ ∥ 2 kΩ = 1 kΩ → 6 × ½
+86:10000 × 0.0001|2 × 5
+87:8 + 4 + 1|2⁴ − 1
+88:0 OR 1|NOT 1
+89:1 = 1 → XOR 0|NOT (0 AND 0)
+91:↑ → D = 1|2³
+93:100 × 200/1000|1000 ÷ (100 + 150)
+94:3.3 × 341/1023|600 = 600
+95:1200 + 500|0 → 1 → 0 → 1 → 0 → 1
+96:17 = 3 × 5 + 2|17 − 3 × 5
+97:3 ≤ 3 → else|4 > 3
+98:0 + 1 + 2 + 3 + 4 + 5|2 + 3 + 4
+99:3 + 4|3 + 1
+100:(2²)²|1 + 4 + 9
+101:9 = 2 × 4 + 1|4 + ½
+103:9 − 4|6 × 4
+107:0 + 1 + 1|0 + 1
+109:4 + 2|x = 4 → y = 6
+112:2 + 4 + 6|
+113:12 · + · 3 · * · 4|20 · 15 · 7 · 8
+114:2 + 12|15 + 8
+116:4 + 80 × 0.25|1 ÷ 50
+117:300 − 12|−1 × 70
+118:37 = 3 × 10 + 7|37 − 30
+119:2 ÷ (2 + 1)|1 ÷ 1
+120:2 × 2 × (2 − 3)|1 − 0.1 × (−4)
+122:(2 + 1) ÷ (6 + 4)|
+123:12 + 3|
+124:7 × 3|2 × 3 × 3
+126:1 + 3 × 2|(11 − 1) ÷ 2
+127:100 × 6/8|0.3 × 20
+128:11 = 2 × 4 + 3|2 + 3/4
+130:4 × 7|2 × (3 × 4)
+131:3 + 5|a.x = 8, b.x = 0
+137:12 − 5|10 − 8
+138:9 − 1|1 − 1
+139:1 ÷ 2|1 − 0.7
+140:−ln(1)|
+141:(5 − 2)²|2 × 0
+142:(2 − 6) ÷ 2|4 × 3
+143:7 − 4|1 … 1
+144:2/2 + 8/2|0 × 2 + 1 × 8
+145:4 − 2|9 − 6
+146:4 + 12|
+150:5 × 3|1 + 12
+152:4 + 5|2 × 3 + 1
+153:3² + 1²|2 × 0
+154:√16|3²
+155:2 + 2 × 1|2² + 1²
+156:2 × 4 × 5|30 ÷ 6
+157:4 × 3|cos(90°) = 0
+158:10 − 8|10 − 6
+159:9 + 1 + 6|18 + 2 + 4
+160:42 − 30 + 1|81 − 70 + 3
+161:86 = 8 × 10 + 6|12 × 10 + 4
+162:73 − 3|95 + 5
+163:1 × 4 / (3 × 4)|75/100
+164:3 × 4|
+165:6/10|0.34 × 100
+166:28 ÷ 4|9 × 7
+168:4 × 3|2 × (4 + 5)
+170:2 × 3 + 4|(3 + 4) × 2
+171:(10 − 2)/(3 − 1)|(16 − 4)/(4 − 2)|(33 − 12)/(5 − 2)
+175:15 ÷ 3|
+178:1 ÷ 5|18 ÷ 3
+179:3.2 × 100|45 ÷ 100
+180:(5 + 7 + 9) ÷ 3|9 − 5
+181:10 ÷ 5|1 ÷ 2
+183:10 ÷ 2|1 ÷ 3
+185:70 − 20|15 − 40
+186:min(6, 3)|10 − 6
+187:9 − 2|
+188:12 − 5|
+189:|8 − 3
+190:5 × 2/5|
+193:64 → 32 → 16 → 8|2⁷ = 128
+194:6 − 1|3, 1, 6, 8|0
+197:A → B → D|A = A|A → F
+198:3 × 2 × 1|4 × 3 × 2 × 1
+200:2 + 3|2 + 3 + 4|9 − 7
+202:1000 ÷ 50|
+203:2 × 5 + 3|
+204:x − 5 ≥ 0|4 − 6|2x ≥ 8
+205:max(0, −3)|max(0, 7)
+206:3 × max(0, 1 − 2)|max(0, 6 − 2)|3 × (6 − 2)
+207:1 − 0|0 − 0|1 − 1
+209:100 × 6/10|100 × 9/12
+212:80 + 12|150 + 18
+213:31 − 30|
+215:4²|x + 5 = 0
+216:5 × 1 + 8 × 0|1 × 0 − 7 × 1
+219:6 × 2|12 ÷ 2
+222:−2 → −3 → −4 → −5|−6 → −5|0 − 7
+225:4 − 7|−5 − 6|12 − 9
+226:−3 + 8|5 + 4|−7 − 2
+227:3 − 3|4 − 9|10 − 8
+228:−3 − 3 − 3|−5 − 5|0 × 9
+229:2 × 7|12 × (−1)|6 × 6
+230:−(20 ÷ 4)|24 ÷ 6|−(18 ÷ 3)
+231:1.25 − 0.5|−2/4 − 1/4|1.5 × 2
+232:8 × 3 = 24|9 × 4 = 36|7 × 3 × 2
+233:6 × 5|84 ÷ 6|8 × 3
+236:10 + 3|10 + 4|24 + 1
+237:2 × 5|8 × 3|3 × 5
+238:3 × 6 = 18|8 × 4|5 × 9 = 45
+239:60 ÷ 4|0.15 × 200|100 ÷ 4
+240:100 − 15|80 + 20|30/60 × 100
+241:2 + 16|6²|−(3 × 3)
+242:(3 + 4)x|(8 − 3)x|
+243:15 − 9|20 ÷ 4|−4 × 3
+247:2 × 60|120 ÷ 60|500 × 60 ÷ 1000
+249:6 ÷ 3|−8 ÷ 4|(8 − 2)/(3 − 1)
+251:2x = 6|3x = 9|
+253:13 + 4|14 − 3|2 + 21
+254:12 × 2|18 × 3|4 ÷ 2
+255:5¹ ÷ 5¹|1/3²|2³ ÷ 2²
+256:√9 ÷ √16|√(1/4)|
+257:4 × 1000|6 ÷ 100|2 × 10²
+260:0 + 3|0 − 2|x − 5 = 0`.split('\n').map(s=>{const [i,a]=s.split(':');return [i,a.split('|')]}))
+
+function testCase(l,q){
+ const id=l.id,m=models[id]
+ if(friends(id)&&q===0){
+ const n=[3,210].includes(id)?5:10,k=({3:2,4:6,5:3,210:1})[id]
+ return {title:`${k} + ? = ${n}`,answer:String(n-k),why:`${n} − ${k} = ${n-k}`,pairs:[n,k]}
+ }
+ if(id===44&&q<2)return q===0?{title:say('Which constant matches cos(0)?','cos(0) hangi sabite eşit?'),answer:'1',why:say('At zero the cosine curve starts at height 1.','Kosinüs eğrisi sıfırda 1 yüksekliğinden başlar.'),wave:0}:{title:say('Which term bends sine down after x?','Sinüsü x teriminden sonra aşağı büken terim hangisidir?'),answer:'−x³/6',options:['+x²/2','−x³/6','+x³/6'],why:'sin x ≈ x − x³/6',wave:1}
+ if(id===32&&q===1)return {title:say('A half turn in radians?','Yarım tur kaç radyan?'),answer:'π',options:['2π','π','π/2'],why:'180 × π/180 = π',angle:180}
+ if(id===0||id===1||m.kind==='beads'&&q===1){
+ const value=id===0?[7,4,9][q]:id===1?[152,307,481][q]:({2:53,3:14,4:28,5:42,6:86,7:29,210:8,211:99})[id],op=id===0||id===1?0:({2:21,3:3,4:6,5:-8,6:-50,7:9,210:-4,211:1})[id]
+ return {title:op?say('Start here. ','Buradan başla. ')+(op>0?'+ ':'− ')+Math.abs(op)+' = ?':say('What number is shown?','Hangi sayı gösteriliyor?'),answer:String(value+op),beads:value,mid:friends(id)?value+Math.sign(op)*([3,210].includes(id)?5:10):undefined,why:op?value+' '+(op>0?'+':'−')+' '+Math.abs(op):[Math.floor(value/100)*100,Math.floor(value/10)%10*10,value%10>=5?5:0,value%5].filter(Boolean).join(' + ')}
+ }
+ if(q===1&&l.questions.length<3){
+ const pair=modelPair(l)
+ if(pair){
+ const [a,b,i]=pair,correct=Math.random()<.5?a:b,other=correct===a?b:a
+ return {title:say('Which setting gives this result?','Bu sonucu hangi ayar verir?'),target:outputs(l,correct)[0],answer:localText(m.controls[i].name)+' = '+correct[i],options:[a,b].map(v=>localText(m.controls[i].name)+' = '+v[i]),model:correct,other,why:outputs(l,correct)[1],fixed:m.controls.map((c,k)=>k===i?'':localText(c.name)+' = '+correct[k]).filter(Boolean).join(' · ')}
+ }
+ }
+ const idx=q===1&&l.questions[2]?2:q===2?1:0
+ const [raw,answer,reason]=l.questions[idx]
+ const [prompt,...options]=raw.split('~')
+ const contexts={77:'Aa × Aa',84:idx?'6 V · 1 kΩ / 2 kΩ':'',93:idx?'':'HIGH 200 ms · LOW 800 ms',97:'10 if x > 3 else 2',98:'total = 0 → total += i',99:`a = [8,3,5] · d = {x:4}`,103:idx?'':'a = [4,7,9]',107:'n = 0 · tick → n + 1'+(idx?' · a × 2, b × 1':''),109:'let x = 4, mut y = x → y += 2',112:'v = [2,4,6]',118:idx?'37 ms · Δt = 10 ms':'',119:'red blue red green red blue',120:idx?'x = 2, w = 1, y = 3':'',124:'scale = x => x * 3',126:'count += 2',131:idx?'a.x = 3, b = a, b.x += 5':'',144:idx?'A = 2, B = 8':'',153:'z = x² + y²',154:'z = r²',155:'z = x² + y² · (1,1) → (2,1)',191:'≥ 7 → 1 · ≤ 3 → 0',200:idx===1?'[2,3,4]':'',206:'h = max(0, x − 2) · y = 3h',207:'XOR',221:idx===1?'x = 5 → { x = 8 }':'',21:'f(x) = x² + 1',46:'[1  2]  /  [3  4]',49:'z = x²y + y²',50:'∇f = (2, 4)',54:say('20 total · 8 bike · 3 do both','Toplam 20 · 8 bisiklet · 3 ikisi de'),58:'v₀ = 0 · a = 3 m/s² · t = 4 s',80:idx?'':'10%',85:'5 V · LED 2 V'+(idx?'':' · 0.01 A'),102:'i = 1, i < 8, i += 2',104:'x = 3, p = &x, *p = 8',105:'int x = 5, &r = x, y = x'+(idx?', r += 4':''),106:'[2, 4] → push_back(6)',115:'2 × 3 + 4 × 5 + 6',125:'[2, 4, 6].map(x => x + 1)',132:'[3, 8].add(5)',136:'Dogs chase cats ↔ Cats chase dogs',167:'3 + 2x',220:'A = 1, B = 0'}
+ const title=id===44?say('Estimate e⁻⁰·¹ with the degree-2 Taylor polynomial at zero.','e⁻⁰·¹ değerini sıfırdaki ikinci derece Taylor polinomuyla yaklaşık hesapla.'):localText(prompt)
+ const obj={title,answer:options.length?localText(answer):String(answer),options:options.map(localText),why:workings[id]?.[idx]||localText(reason||l.body),context:contexts[id],idx}
+ if(m.kind==='beads'){
+ const start=Number(prompt.match(/\d+/)?.[0])
+ const delta=Number(answer)-start
+ obj.beads=start
+ if([2,3,4,5].includes(id))obj.title=start+(delta>0?" + ":" − ")+Math.abs(delta)+" = ?"
+ obj.why=start+' '+(delta>0?'+ ':'− ')+Math.abs(delta)
+ if(friends(id)){
+ const n=[210,3].includes(id)?5:10
+ obj.mid=start+Math.sign(delta)*n
+ obj.why=start+(delta<0?' − ':' + ')+n+(delta<0?' + ':' − ')+(n-Math.abs(delta))
+ }
+ }
+ return obj
+}
+function testVisual(l,c,reveal=false){
+ const id=l.id
+ if(c.beads!=null)return rack()
+ if(c.pairs)return `<div class="pairDots">${Array.from({length:c.pairs[0]},(_,i)=>`<i class="${i<c.pairs[1]?'mint':reveal?'gold':'emptyDot'}"></i>`).join('')}</div>`
+ if(c.wave!=null)return waveArt(c.wave,reveal?c.wave?3:0:0,0,!reveal)
+ if(c.angle||id===32){
+ const a=c.angle||(!c.idx?90:3*180/Math.PI)
+ return radPicture(roundTo(a),c.idx?4:6).replace(/<g font-size="21".*?<\/g>/,'')
+ }
+ if(c.model)return noteBlock(c.target+(c.fixed?'\n'+c.fixed:''))
+ if(c.context)return noteBlock(c.context)
+ if(id===26&&!c.idx)return `<svg viewBox="0 0 440 180"><path d="M110 144V16L302 144Z" fill="#7560c7" stroke="#cbb6ff" stroke-width="3"/><g fill="#fff" font-size="23"><text x="78" y="90">6</text><text x="200" y="173">9</text></g></svg>`
+ if(id===61)return `<svg viewBox="0 0 500 160"><path d="M10 128H490" stroke="#695987" stroke-width="4"/><g class="cartA"><rect x="48" y="58" width="116" height="52" fill="#9d8af0" rx="12"/><circle cx="74" cy="114" r="13" fill="#d7d0ff"/><circle cx="139" cy="114" r="13" fill="#d7d0ff"/><text x="106" y="91">${c.idx?3:2} kg</text><text x="106" y="40">${c.idx?'← 2':'6 →'} m/s</text></g>${c.idx?'':'<g class="cartB"><rect x="292" y="58" width="96" height="52" rx="12" fill="#ecb674"/><circle cx="310" cy="114" r="13" fill="#ffe4bf"/><circle cx="371" cy="114" r="13" fill="#ffe4bf"/><text x="340" y="91">1 kg</text></g>'}</svg>`
+ if(id>=222&&id<=227&&[222,225,226,227].includes(id)){
+ const x=Number(c.title.replaceAll('−','-').match(/-?\d+/)?.[0])
+ c.axis=x
+ return axisPicture(x,x,false)
+ }
+ if(!c.options?.length)return '<svg viewBox="0 0 520 80"><path d="M26 42H494" stroke="#8671aa" stroke-width="3"/>'+Array.from({length:13},(_,i)=>'<path d="M'+(26+i*39)+' 34v16" stroke="#8671aa" stroke-width="3"/>').join('')+'<circle cx="260" cy="42" r="24" fill="#42355d"/><text x="260" y="49">?</text></svg>'
+ return '<div class="paths">'+c.options.map(()=>'<i></i>').join('')+'</div>'
+}
+function axisPicture(x,y,after){
+ const at=v=>280+v*19
+ return '<svg viewBox="0 0 560 110"><path d="M14 56H546" stroke="#a397c7" stroke-width="3"/>'+Array.from({length:27},(_,i)=>'<path d="M'+at(i-13)+' 50v12" stroke="#b2a5cc" stroke-width="2"/>').join('')+'<circle cx="'+at(x)+'" cy="56" r="10" fill="#ffc489"/><text x="'+at(x)+'" y="31">'+x+'</text>'+(after?'<path class="travel" d="M'+at(x)+' 56H'+at(y)+'" stroke="#73dbc3" stroke-width="6"/><circle cx="'+at(y)+'" cy="56" r="10" fill="#73dbc3"/><text x="'+at(y)+'" y="95">'+y+'</text>':'')+'</svg>'
+}
+function checkCard(l,q,scored,next,leave=library,variant=null){
+ const c=variant||testCase(l,q),id=l.id,art=variant?noteBlock("?"):testVisual(l,c)
+ const opts=(c.options||[]).slice()
+ for(let i=opts.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+ const html=`<div id="still" inert>${art}</div><h2>${esc(c.title)}</h2><div id="response">${opts.length?`<div class="pick">${opts.map(s=>`<button>${esc(s)}</button>`).join('')}</div>`:`<form><input id="entry" aria-label="${say('Answer','Yanıt')}" autocomplete="off"><button class="primary">${say('Check','Kontrol et')}</button></form>`}</div>`
+ readerShell(html,null,null,leave)
+ if(c.beads!=null)fillRack(c.beads)
+ const still=get('still'),response=get('response')
+ let submitted=false
+ function submit(s){
+ if(submitted)return
+ const num=x=>{let parts=String(x).trim().replaceAll('−','-').replace(',','.').split('/');if(parts.length>2||parts.some(v=>!v.trim()||!isFinite(+v)))return NaN;return +parts[0]/(parts[1]===undefined?1:+parts[1])}
+ if(!opts.length&&!Number.isFinite(num(s))){get('entry').setCustomValidity(say('Enter a number or fraction.','Sayı veya kesir gir.'));get('entry').reportValidity();return}
+ submitted=true
+ const ok=opts.length?s===c.answer:Math.abs(num(s)-num(c.answer))<1e-5
+ scored(ok)
+ response.innerHTML=`<div class="${ok?'right':'wrong'}">${ok?'✓ '+say('Correct','Doğru'):'× '+esc(s)+'　→　'+esc(c.answer)}</div><div id="proof"></div>`
+ const proof=get('proof')
+ const explain=()=>{
+ if(!proof.isConnected)return
+ proof.textContent=(c.why||'')+(c.why&&c.why.length<65&&c.why!==c.answer&&!opts.length?'   →   '+c.answer:'')
+ if(!opts.length&&c.why.length>64)proof.textContent=c.answer+' · '+c.why
+ if(c.model&&ok)proof.textContent=c.answer+" → "+c.target+" · "+c.why
+ if(c.model&&!ok)proof.textContent=s+' → '+outputs(l,c.other)[0]+'  ·  '+c.answer+' → '+c.target
+ pageFoot(null,next)
+ }
+ const fast=matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(c.beads!=null){
+ if([0,1].includes(id)&&!fast){const lit=still.querySelectorAll('.bead.on');lit.forEach((b,i)=>b.animate([{filter:'brightness(1)'},{filter:'brightness(1.7)'},{filter:'brightness(1)'}],{duration:300,delay:480*i/lit.length}))}
+ let mid=c.mid
+ if(mid!=null){proof.textContent=c.beads+' → '+mid;fillRack(mid)}
+ setTimeout(()=>{if(!proof.isConnected)return;fillRack(+c.answer);explain();if(mid!=null)proof.textContent=c.beads+" → "+mid+" → "+c.answer+"   ·   "+c.why},fast?0:750)
+ return
+ }
+ if(c.model&&models[id].kind!=='lamp'){
+ const t0=performance.now()
+ function run(now){
+ if(!proof.isConnected)return
+ const t=fast?1:Math.min(1,(now-t0)/1100)
+ const v=c.model.map((x,i)=>{const d=models[id].controls[i];return roundTo(c.other[i]+d.step*Math.round((x-c.other[i])*t/d.step))})
+ still.innerHTML=viewModel(l,v,t)
+ if(t<1)requestAnimationFrame(run);else explain()
+ }
+ requestAnimationFrame(run);return
+ }
+ still.classList.add('playing')
+ if(c.axis!=null){still.innerHTML=axisPicture(c.axis,num(c.answer),true)}
+ else if(c.model){still.innerHTML='<div id="scene"></div>';mountBench(get('scene'),id,c.model,()=>{})(c.model)}
+ else if(!variant&&(c.angle||id===32))still.innerHTML=radPicture(c.angle||(!c.idx?90:171.89),c.idx?4:6)
+ else if(!variant&&id===61){if(c.idx)still.classList.add('reverse')}
+ else if(c.pairs||c.wave!=null)still.innerHTML=testVisual(l,c,true)
+ else if(!variant&&id===26&&!c.idx)still.querySelector('svg').insertAdjacentHTML('afterbegin','<rect x="110" y="16" width="192" height="128" fill="#79ddc5"/>')
+ else if(!opts.length&&isFinite(num(c.answer))){
+ const to=num(c.answer),from=ok?0:num(s),h=Math.max(1,Math.abs(from),Math.abs(to))
+ const x=v=>260+205*(v/h)
+ still.innerHTML=`<svg viewBox="0 0 520 118"><path d="M26 64H494M260 52V76" stroke="#8d80ae" stroke-width="3"/><circle cx="${x(from)}" cy="64" r="9" fill="#efb16d"/><g class="hop"><circle cx="${x(to)}" cy="64" r="11" fill="#80e3c6"/><text x="${x(to)}" y="34">${esc(c.answer)}</text></g></svg>`
+ if(!fast)still.querySelector('.hop').animate([{transform:`translateX(${x(from)-x(to)}px)`},{transform:'none'}],{duration:850,easing:'ease-out'})
+ }
+ else still.innerHTML='<div class="paths">'+opts.map(o=>'<i class="'+(o===c.answer?'match':'dim')+'"></i>').join('')+'</div>'+noteBlock(c.answer)
+ setTimeout(explain,fast?0:850)
+ }
+ if(opts.length)response.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>submit(opts[i]))
+ else{
+ get('entry').oninput=e=>e.target.setCustomValidity('')
+ response.querySelector('form').onsubmit=e=>{e.preventDefault();submit(get('entry').value.trim())}
+ }
+}
+function test(id){
+ const g=groups[id],items=g.list.slice(),miss=[]
+ let pos=0
+ function run(){
+ if(pos===items.length){
+ data.tests[id]=pos-miss.length;record()
+ readerShell(`<h2>${esc(localText(g.name))}</h2><p>${pos-miss.length} / ${pos}</p><div class="pick">${miss.map(l=>`<button onclick="learn(${l.id})">${esc(flowTitle(l))}</button>`).join('')}</div>`,null,library);return
+ }
+ const l=items[pos]
+ checkCard(l,Math.floor(Math.random()*3),ok=>{if(!ok)miss.push(l);scheduleRecall(l.id,ok,0);pos++},run)
+ }
+ readerShell(`<h1>${esc(localText(g.name))}</h1><p>${say('Chapter test','Bölüm testi')} · ${items.length}</p>`,null,run)
+}
 function today(){
  const due=data.review?.week===week()?data.review.items.length-data.review.pos:data.done.length
  return `<div class="quick"><button onclick="practice()"><span>ϟ</span><div>Quick practice<small>6 questions · your pace</small></div>›</button><button onclick="review()"><span>↻</span><div>Weekly review<small>${due} questions ready</small></div>›</button><button onclick="progress()"><span>✓</span><div>My progress<small>${data.done.length} of ${lessons.length} lessons</small></div>›</button></div>`
