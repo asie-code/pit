@@ -100,6 +100,19 @@ main:has(.studio){max-width:1040px;padding:4px 22px 52px}
 .gearpip{display:block;width:100%;overflow:visible}.hero .flashLink{background:#211339aa;border-color:#a180dc;color:#ece4ff;margin-left:10px}
 @media(prefers-reduced-motion:no-preference){.hoverpip{animation:pipFloat 3.6s ease-in-out infinite}.gearpip .lens{transform-origin:65px 58px;animation:pipLens 7s ease-in-out infinite}@keyframes pipFloat{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}@keyframes pipLens{0%,92%,97%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}}
 @media(max-width:600px){.hero .flashLink{display:block;margin:9px 0 0;padding:9px 12px}.hero .heroBot{width:17%}}
+.knobs .control[hidden]{display:none!important}.knobs .choices{margin:0}.knobs button[aria-pressed=true]{background:#6d4cad;border-color:#d8c1ff}#scene.cryptoModel svg.viz{filter:none!important}.cryptoModel{cursor:pointer}.cryptoModel text{font-family:system-ui,sans-serif}@media(prefers-reduced-motion:no-preference){.parcelFlow{animation:parcelFlight 1s linear infinite}@keyframes parcelFlight{to{stroke-dashoffset:-38}}}
+
+.studio.guessing :is(.intro,.example,.deeper,.trail,.peek,.readout,.taskCard,.transport,.knobs,.lightActions,.sceneArea>small),.studio.guessing:not(.rodQuestion) .sceneArea,.quietBeads .center b{display:none!important}
+.studio.guessing .titleRow{margin-bottom:20px}
+.studio.guessing #forecast{padding:32px 14px}
+.studio.guessing #forecast strong{font-size:clamp(19px,2vw,24px)}
+.studio.guessing .choices{margin-top:22px}
+.studio.guessing .choices button{padding:12px 22px}
+.studio.rodQuestion .bead:disabled{opacity:1!important;filter:none;cursor:default}
+.studio.rodQuestion #board{pointer-events:none}
+.studio.rodQuestion .sceneArea{padding:16px 0}
+.studio.rodQuestion .board{max-width:95%}
+.studio #forecast .settings:empty{display:none}
 </style>
 <div id="notice"></div><header><div><button class="brand" onclick="home()"><svg width="36" height="36" viewBox="0 0 36 36" fill="#fa6326"><rect x="2" y="2" width="32" height="32" rx="11"/><path d="M12 26V10H20A6 6 0 0 1 20 22H12" fill="none" stroke="#f7f8f0" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="27" r="2.6" fill="#f3c587"/></svg>Pit</button><nav></nav><div class="flex"><select id="pitLanguage" aria-label="Language / Dil" title="Language / Dil"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option></select><span class="streak"><svg width="22" height="24" viewBox="0 0 24 26"><path fill="#fc6628" d="M4 9Q4 14 7 13Q14 7 11 1Q19 4 18 12L21 9Q27 24 12 25Q-1 24 4 9"/><path fill="#ffd45b" d="M12 14Q4 23 12 24Q19 23 12 14"/></svg> <span id="days"></span></span><span id="mascot"></span></div></div></header><div data-verbatim style="text-align:right;padding:5px 4%;font-size:13px;color:#315f56" id="saveInfo" role="status">…</div><main></main>
 <script>
@@ -359,7 +372,7 @@ for word, n in counts.items():
 function successor(id){return afterLesson(id)}
 function checks(id){
  let l=lessons[id];selected=l.group.subject;data.current=id;data.started=id;save()
- panel(0,l.name,`<div class="label">${l.group.name}</div><p>${esc(l.body)}</p>${extra(l)}<div id="quiz"></div>`)
+ panel(0,l.name,`<div class="label">${l.group.name}</div><div id="quiz"></div>`)
  session={kind:'lesson',items:l.questions.map((_,i)=>[id,i]),pos:0,score:0,miss:[]}
  const saved=data.quizzes?.[id]
  if(saved&&Number.isInteger(saved.pos)&&saved.pos>=0&&saved.pos<session.items.length&&Array.isArray(saved.miss)){
@@ -391,7 +404,7 @@ function ask(){
  if(s.kind!=='lesson')panel(s.kind==='review'?2:1,s.kind==='drill'?s.mode:l.group.name,'<div id="quiz"></div>',s.kind==='review'?'review()':'practice()',s.kind==='review'?'Pause review':'Practice')
  s.tried=(s.kind==="review"||s.kind==="lesson")&&!!s.tried
  get('quiz').innerHTML=`<div class="label">${s.kind==="recall"?"Daily review · ":s.kind==="lesson"&&s.pos===2?"Apply it · ":""}Question ${s.pos+1} / ${s.items.length}</div><div id="task"><h3>${esc(title)}</h3>${beads?'<div id="board"></div>':options.length?options.map((o,i)=>`<button class="choice" id="o${i}">${esc(o)}</button>`).join(''):'<input aria-label="Answer" id="answer" placeholder="Number, decimal or fraction" autocomplete="off">'}${options.length?'':'<button class="primary" id="check">Check answer</button>'}</div><div id="message" role="status"></div>`
- if(beads)board()
+ if(beads){board();get('board').classList.add('quietBeads')}
  function check(value){
  if(s.accepted)return
  let msg=get('message')
@@ -802,6 +815,7 @@ function splitTriangle([h,b]){
  return bigCanvas(rect(left,top,k*b,k*h,'#e3e1f6',0)+'<path d="M'+left+' '+top+'V330H'+right+'Z" fill="#593ac0"/>'+many(b+1,i=>line(left+i*k,top,left+i*k,330,'#b1aad3',1))+many(h+1,i=>line(left,top+i*k,right,top+i*k,'#b1aad3',1))+line(left,top,right,330,'#976223',4)+label(360,362,b,'#191532',23)+label(left-27,335-h*k/2,h,'#191532',23)+dot(left,top,10,'#bd502f')+dot(right,330,10,'#bd502f'))
 }
 function predictionFor(l,m,round){
+ if(l.cryptoLab)return cryptoRound(l,round)
  const id=l.id,bead=m.kind==='beads',controls=m.controls
  const base=bead?[m.start]:controls.map(c=>c.value)
  const tr=s=>{const raw=String(s).replace(/-?\d+\.\d{5,}/g,n=>roundTo(+n));return turkish?trLine(raw):raw}
@@ -823,7 +837,14 @@ function predictionFor(l,m,round){
  const fixed={32:[90],33:[90],64:[35],121:[2],190:[80,5],26:[8,6],222:[-2],223:[-5],224:[-5],225:[-5],226:[-4],227:[4],228:[4],229:[-2,-3],230:[9],231:[.5],20:[2,1],61:[3,2,2],120:[2,.1]}
  const add=a=>{const item=result(a);if(!pool.some(v=>v.value===item.value))pool.push(item)}
  if(!round&&fixed[id]&&fixed[id].every((n,i)=>n>=controls[i].min&&n<=controls[i].max))add(fixed[id])
- if(bead){for(const n of [13,56,72,104,38])add([n])}
+ if(bead){
+ const n=id===0?1+round%9:10+round%90+(id===1?100*(1+round%9):0)
+ const target=n===base[0]?n+1:n
+ const others=[target+(target%10>=5?-5:5),target+(target%10>=2?-1:1)]
+ const choices=[target,...others].map(String)
+ const start=round%3;choices.push(...choices.splice(0,start))
+ return {sample,right:result([target]),choices,tr,setup:()=>'',prompt:()=>say('What number do the rods show?','Çubuklar hangi sayıyı gösterir?'),reason:()=>Math.floor(target/100)*100+' + '+Math.floor(target/10)%10*10+' + '+target%10+' = '+target}
+}
  else for(let j=0;j<controls.length;j++){
  const i=(j+round)%controls.length,c=controls[i]
  const step=c.step<1?Math.max(c.step,Math.min(1,(c.max-c.min)/4)):c.step
@@ -840,7 +861,7 @@ function predictionFor(l,m,round){
  let prompt=()=>say('Which result will the simulation show?','Simülasyon hangi sonucu gösterecek?')
  let setup=()=>controls.map((c,i)=>tr(c.name)+' = '+nice(right.a[i])).join('   ·   ')
  let reason=()=>tr(right.why||right.s)
- if(bead){setup=()=>[Math.floor(a/100),Math.floor(a/10)%10,a%10].map((v,i)=>v+' '+say(['hundreds','tens','ones'][i],['yüzlük','onluk','birlik'][i])).join(' · ');prompt=()=>say('What number do the rods show?','Çubuklar hangi sayıyı gösterir?');reason=()=>Math.floor(a/100)*100+' + '+Math.floor(a/10)%10*10+' + '+a%10+' = '+a}
+
  if(id===26){setup=()=>'';prompt=()=>say('Base '+b+', perpendicular height '+a+'. How many square units are in the triangle?','Taban '+b+', dik yükseklik '+a+'. Üçgenin alanı kaç birim kare?');opts.splice(0,3,String(a*b/2),String(a*b),String((a+b)/2),String(a*b+1),String(a*b+2));reason=()=>say('The rectangle holds '+b+' × '+a+' = '+b*a+' squares. Each matching half covers '+a*b/2+'.','Dikdörtgen '+b+' × '+a+' = '+b*a+' kare içerir. Eş yarımlardan her biri '+a*b/2+' kare kaplar.')}
  if(id===16)prompt=()=>say('How many square units fit inside?','İçine kaç birim kare sığar?')
  if(id===20)prompt=()=>say('How high is the line at x = 2?','x = 2 için doğrunun yüksekliği kaçtır?')
@@ -885,13 +906,14 @@ function predictionFor(l,m,round){
 }
 function mountRound(l,m,apply,refresh){
  const box=get('forecast'),id=l.id
- let round=0,q=predictionFor(l,m,round),pick=null
+ const stage=box.closest('.studio'),beads=m.kind==='beads'
+ let studying=!beads,round=beads?Math.floor(Math.random()*900):0,q=predictionFor(l,m,round),pick=null
  const saved=data.labPicks?.[id]
  const example=document.createElement('p')
  example.className='example'
  example.setAttribute('data-verbatim','')
- if(!concepts[id]&&!l.prep&&m.kind!=='beads')box.closest('.stageGrid').before(example)
- if(saved){round=saved.round||0;q=predictionFor(l,m,round);if(q.choices.includes(saved.pick))pick=saved.pick}
+ if(!l.cryptoLab&&!concepts[id]&&!l.prep&&m.kind!=='beads')box.closest('.stageGrid').before(example)
+ if(saved&&!beads){round=(saved.round||0)+1;q=predictionFor(l,m,round)}
  function paint(){
  const {prompt,setup,choices,right,reason,tr}=q
  if(example.isConnected){
@@ -902,12 +924,23 @@ function mountRound(l,m,apply,refresh){
  }
  const answered=pick!==null,ok=pick===right.value
  const button=(code,text,cls='')=>'<button class="'+cls+'" data-action="'+code+'">'+esc(text)+'</button>'
+ stage.classList.toggle('guessing',!answered&&!studying)
+ stage.classList.toggle('rodQuestion',beads&&!answered&&!studying)
+ if(studying){
+ box.innerHTML='<div class="choices">'+button('predict',say('Make a prediction →','Tahmin et →'))+'</div>'
+ return
+ }
+ if(beads&&!answered){
+ const old=onBeadChange;onBeadChange=null
+ try{board(right.a[0],true)}finally{onBeadChange=old}
+ }
  box.innerHTML='<div class="forehead">'+say('Predict','Tahmin et')+'</div><strong>'+esc(prompt())+'</strong><div class="settings">'+esc(setup())+'</div>'+
  (answered?'<p aria-live="polite"><b>'+(ok?say('Correct','Doğru'):say('You chose ','Seçimin ')+esc(tr(pick))+' · '+say('Answer','Cevap'))+'  '+esc(tr(right.value))+'</b>  '+esc(reason())+'</p><div class="choices">'+button('before',say('Compare start','Başlangıçla karşılaştır'))+button('load',say('Show answer ↓','Cevabı göster ↓'))+button('again',say('Try another','Başka soru'))+'</div>':'<div class="choices">'+choices.map((x,i)=>button(i,tr(x))).join('')+'</div>')
  }
  box.onclick=e=>{
  const action=e.target.closest('button')?.dataset.action
  if(action==null)return
+ if(action==='predict'){studying=false;paint();return}
  if(action==='again'){pick=null;const old=q.setup()+q.right.value;for(let tries=0;tries<8;tries++){q=predictionFor(l,m,++round);if(q.setup()+q.right.value!==old)break}paint();return}
  if(action==='before'){apply(q.sample.a);return}
  if(action!=='load'){
@@ -919,7 +952,7 @@ function mountRound(l,m,apply,refresh){
  apply(q.right.a)
  if(action==='load')get('scene').scrollIntoView({block:'center',behavior:'smooth'})
  }
- box.refresh=()=>{q=predictionFor(l,m,round);paint();refresh()}
+ box.refresh=()=>{paint();refresh()}
  paint()
 }
 function addDials(m,values,change){
@@ -974,12 +1007,13 @@ function experiment(id){
  get('reason').setAttribute('data-verbatim','')
  scene.refreshPrep=()=>render()
  }
+ const paintCrypto=l.cryptoLab?mountCrypto(scene,l):null
  const paintBench=kind==="lamp"?mountBench(scene,id,values,change):null
  const smooth=!reduced&&(continuousIds.has(id)||id===16||expanded.has(id)&&m.controls[0].step<1)
  get('evaluate').disabled=!solved
  function render(){
  const [result,why,,p]=m.run(...current)
- if(paintBench)paintBench(current)
+ if(paintCrypto)paintCrypto(current[0]);else if(paintBench)paintBench(current)
  else if(!isBoard){
  const svgOutput=id===26?splitTriangle(current):l.prep?prepDraw(...p).svg:illustration(id,kind,current,p)||customScene(id,kind,current,p,t)
  if(scene.dataset.kind==='trace'&&scene.innerHTML===svgOutput)return
@@ -1828,7 +1862,7 @@ function daily(){
 function feedback(l,value,answer,q){
  const number=s=>{const [a,b=1]=String(s).replaceAll('−','-').split('/');return Number(a)/Number(b)}
  let a=number(answer),v=number(value)
- if(l.prep)return turkish?lookup(l.body):l.body
+ if(l.prep||l.cryptoLab)return turkish?lookup(l.body):l.body
  if(l.id<=5&&Number.isFinite(v)){
  const place=[100,10,1].find(k=>floor(v/k)%10!==floor(a/k)%10)
  const target=floor(a/place)%10
@@ -3064,7 +3098,111 @@ else if(['rate','units','sale','pct'].includes(tag)){
 }
 return {result,detail,svg:paint?bigCanvas(text(360,44,heading,D,27)+s+text(360,359,tip,T,19)):''}
 }
+function defineCrypto(){
+ const register=(en,tr)=>{trWords[en]=tr;manualPit.add(en);return en}
+ const subject=register('Cryptography','Kriptografi')
+ subjects.push(subject)
+ const group={name:register('Cryptography basics','Kriptografi temelleri'),subject,id:groups.length,desc:register('Send a private note, compare fingerprints and verify a signature.','Gizli bir not gönder, parmak izlerini karşılaştır ve bir imzayı doğrula.'),symbol:'⌘',list:[]}
+ groups.push(group);orderedGroups.push(group)
+ const course="Encoding and secrecy|Kodlama ve gizlilik\nImagine spelling a word with flags. Anyone with the flag chart can read it. Base64 works the same way. It changes how bytes are written so they can travel as text. Encryption adds a different rule. Reading the original requires a secret key.|Bir kelimeyi bayraklarla yazdığını düşün. Bayrak tablosu olan herkes okuyabilir. Base64 de böyle çalışır. Baytların metin olarak taşınabilmesi için yazılışını değiştirir. Şifrelemede ise asıl mesajı okumak için gizli bir anahtar gerekir.\nSwitch to encryption so only the key holder can read the note.|Notu yalnızca anahtarı olan kişinin okuyabilmesi için şifrelemeye geç.\nProtection|Koruma\nBase64|Base64\nAES-GCM|AES-GCM\nReadable without a key|Anahtarsız okunabilir\nKey required|Anahtar gerekli\nThe Base64 alphabet is public. Decoding restores the same bytes.|Base64 alfabesi herkese açıktır. Kodlama geri alınınca aynı baytlar elde edilir.\nThe browser encrypts the note with a temporary secret key. The receiver needs that key to open it.|Tarayıcı notu geçici bir gizli anahtarla şifreler. Alıcının notu açmak için o anahtara ihtiyacı vardır.\nWho can read the original?|Asıl mesajı kim okuyabilir?\nWhich format needs no secret to decode?~Base64~AES-GCM|Hangisini çözmek için gizli bilgi gerekmez?~Base64~AES-GCM\nWhat keeps the note private?~A secret key~A different font|Notun gizliliğini ne sağlar?~Gizli anahtar~Farklı bir yazı tipi\nWhat does Base64 change?~The representation~The owner|Base64 neyi değiştirir?~Gösterimi~Sahibini\n@\nA shared secret|Ortak bir sır\nImagine a locked box with two copies of one key. The sender locks the box. The receiver uses the matching copy to open it. Here AES-GCM also checks a seal before returning any text. Move the key between the two slots and watch the receiver.|Aynı anahtarın iki kopyası olan kilitli bir kutu düşün. Gönderen kutuyu kilitler. Alıcı eş kopyayla açar. Burada AES-GCM metni vermeden önce bir mührü de denetler. Anahtarı iki yuva arasında taşı ve alıcıyı izle.\nGive the receiver the same key as the sender.|Alıcıya gönderenle aynı anahtarı ver.\nReceiver key|Alıcının anahtarı\nKey B|B anahtarı\nKey A|A anahtarı\nSealed|Kilitli\nOpened|Açıldı\nThe sender used A. With B the seal check fails, so the browser returns no message.|Gönderen A kullandı. B ile mühür doğrulanamadığı için tarayıcı mesajı vermez.\nBoth sides use A. The seal checks out and the original note appears.|İki taraf da A kullanıyor. Mühür doğrulanır ve asıl not görünür.\nWill the receiver see the message?|Alıcı mesajı görebilecek mi?\nWhat do both sides share?~One secret key~Only a file name|İki taraf neyi paylaşır?~Bir gizli anahtarı~Yalnızca dosya adını\nWhich key opens a note sealed with A here?~Key A~Key B|Burada A ile kilitlenen notu hangi anahtar açar?~A anahtarı~B anahtarı\nWhat does the browser release if the seal check fails?~No message~Half the text|Mühür doğrulanamazsa tarayıcı ne verir?~Mesaj vermez~Metnin yarısını\n@\nA fresh nonce for each note|Her not için yeni bir tek kullanımlık değer\nSend the same note twice. AES-GCM uses a short extra input called a nonce, or IV. Think of it as a different ticket number for each delivery. It travels with the note and must be unique for that key. Watch the encrypted bytes change even though the words stay the same.|Aynı notu iki kez gönder. AES-GCM, nonce veya IV denilen ek bir değer kullanır. Her gönderi için farklı bir bilet numarası düşün. Bu değer notla birlikte gider ve o anahtar için benzersiz olmalıdır. Sözcükler aynı kalsa da şifreli baytların değişimini izle.\nSend a second copy with a fresh IV and compare the two rows.|Yeni bir IV ile ikinci kopyayı gönder ve iki satırı karşılaştır.\nDelivery|Gönderi\nFirst note|İlk not\nSecond note|İkinci not\nOne delivery|Bir gönderi\nTwo distinct ciphertexts|İki farklı şifreli metin\nThe first row pairs the note with its own IV.|İlk satır notu kendine ait IV ile eşler.\nOnly the IV changes. Both deliveries still open to the word PIT.|Yalnızca IV değişir. İki gönderi de açılınca PIT sözcüğünü verir.\nWhat will the comparison show?|Karşılaştırmada ne göreceksin?\nWhat must be unique per AES-GCM key?~The IV~The message|Her AES-GCM anahtarı için ne benzersiz olmalı?~IV~Mesaj\nWhich input stays secret?~The key~The IV|Hangi girdi gizli kalır?~Anahtar~IV\nWhat will both notes say after opening?~PIT~Different words|İki notu da açınca ne yazar?~PIT~Farklı kelimeler\n@\nDigital fingerprints with SHA-256|SHA-256 ile dijital parmak izleri\nA hash is a short summary of bytes. Each colored square below represents one byte of a SHA-256 summary. Compare PIT with Pit. A change in letter case changes the input bytes, so the pattern changes. A trusted reference lets you check a download without reading the entire file yourself.|Özet, baytların kısa bir temsilidir. Aşağıdaki her renkli kare SHA-256 özetinin bir baytıdır. PIT ile Pit sözcüklerini karşılaştır. Harf büyüklüğü değişince girdi baytları ve desen değişir. Güvenilir bir özetle indirdiğin dosyayı kendin baştan sona okumadan kontrol edebilirsin.\nChange the second word and compare its fingerprint with PIT.|İkinci kelimeyi değiştir ve parmak izini PIT ile karşılaştır.\nSecond word|İkinci kelime\nPIT|PIT\nPit|Pit\nSame digest|Aynı özet\nDifferent digest|Farklı özet\nIdentical bytes always give the same SHA-256 result.|Aynı baytlar her zaman aynı SHA-256 sonucunu verir.\nThe letters changed case. The colored rows now differ, yet each still contains 32 bytes.|Harflerin büyüklüğü değişti. Renkli satırlar farklı ama ikisi de hâlâ 32 bayt.\nHow will the two fingerprint rows compare?|İki parmak izi satırı nasıl görünecek?\nHow many bits does SHA-256 output?~256~32|SHA-256 kaç bit üretir?~256~32\nHow many bytes is that?~32~256|Bu kaç bayt eder?~32~256\nWhat makes a download comparison useful?~A trusted reference~A longer file name|İndirme karşılaştırmasını ne yararlı kılar?~Güvenilir bir referans~Daha uzun dosya adı\n@\nAuthenticated messages|Doğrulanmış mesajlar\nImagine a parcel with a label on the outside. The label stays readable. AES-GCM can include it in the seal check as additional authenticated data. The receiver checks both the parcel and its label together. Watch what happens when the label matches the one used at packing time.|Dışında etiketi olan bir paket düşün. Etiket okunabilir kalır. AES-GCM etiketi ek doğrulanmış veri olarak mühür kontrolüne dahil edebilir. Alıcı paketi ve etiketi birlikte denetler. Etiket paketleme anındakiyle eşleşince ne olacağını izle.\nMatch the original label A to release the note.|Notu açmak için ilk etiket olan A ile eşleştir.\nParcel label|Paket etiketi\nLabel B|B etiketi\nLabel A|A etiketi\nRejected|Reddedildi\nAccepted|Kabul edildi\nThe key is right, but the label differs from the one included in the seal.|Anahtar doğru ama etiket mühürde kullanılandan farklı.\nThe label and sealed note belong together. Authentication succeeds.|Etiket ve mühürlü not birbiriyle uyumlu. Doğrulama başarılı.\nWill the receiver accept the parcel?|Alıcı paketi kabul edecek mi?\nIs the outside label encrypted here?~No~Yes|Burada dış etiket şifreli mi?~Hayır~Evet\nWhich label was authenticated?~Label A~Label B|Hangi etiket doğrulamaya dahil edildi?~A etiketi~B etiketi\nWhat happens if only the label changes?~The check fails~The note opens|Yalnızca etiket değişirse ne olur?~Kontrol başarısız olur~Not açılır\n@\nDigital signatures|Dijital imzalar\nA signing key is like a personal stamp that stays private. Its public partner lets other people check the stamp against the exact words. Here the sender signs PIT. Anyone can read it, but the signature only verifies for the signed text with the matching public key.|İmza anahtarı gizli tutulan kişisel bir damga gibidir. Açık anahtar başkalarının damgayı tam metinle karşılaştırmasını sağlar. Gönderen PIT metnini imzalıyor. Herkes okuyabilir ama imza ancak eşleşen açık anahtar ve imzalanan metinle doğrulanır.\nSelect the signed text and verify the signature.|İmzalanan metni seç ve imzayı doğrula.\nReceived text|Alınan metin\nPOP|POP\nPIT|PIT\nNot verified|Doğrulanamadı\nVerified|Doğrulandı\nThe signature covers PIT. It does not match POP.|İmza PIT metnine aittir. POP ile eşleşmez.\nThe public key confirms the signature for these exact bytes. This does not hide the message.|Açık anahtar tam bu baytlar için imzayı doğrular. Bu işlem mesajı gizlemez.\nWill this signature verify?|Bu imza doğrulanacak mı?\nWhich key creates a signature?~Private key~Public key|İmzayı hangi anahtar oluşturur?~Özel anahtar~Açık anahtar\nWhich key can readers use to verify?~Public key~Private key|Okurlar doğrulama için hangi anahtarı kullanabilir?~Açık anahtar~Özel anahtar\nDoes signing alone hide the text?~No~Yes|Yalnızca imzalamak metni gizler mi?~Hayır~Evet"
+ course.split('\n@\n').forEach((section,k)=>{
+ const rows=section.split('\n').map(row=>{let [en,tr]=row.split('|');en.split('~').forEach((s,i)=>register(s,tr.split('~')[i]));return en})
+ const [name,body,goal,control]=rows,id=lessons.length
+ const questions=rows.slice(11).map((line,i)=>{let [q,a,b]=line.split('~');return [[q,...((i+k)%2?[b,a]:[a,b])].join('~'),a,body]})
+ const l={id,group,name,body,questions,cryptoLab:{rows,k}}
+ group.list.push(l);lessons.push(l);route.push(l)
+ model(id,'crypto',goal,[[control,0,1,0]],a=>[rows[6+a],rows[8+a],a===1,[k,a]])
+ })
+}
+function cryptoRound(l,round){
+ const {rows:r,k}=l.cryptoLab,n=(round+1)%2
+ const tr=s=>turkish?lookup(s):s
+ return {right:{a:[n],value:r[6+n]},sample:{a:[0]},prompt:()=>tr(r[10]),setup:()=>tr(r[3])+' → '+tr(r[4+n]),reason:()=>tr(r[8+n]),tr,choices:(k+Math.floor(round/2))%2?[r[7],r[6]]:[r[6],r[7]]}
+}
+async function cryptoDemo(k){
+ const api=window.crypto.subtle,bytes=s=>new TextEncoder().encode(s),msg=bytes('PIT')
+ const hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')
+ if(k===3)return Promise.all(['PIT','Pit'].map(async text=>hex(await api.digest('SHA-256',bytes(text)))))
+ if(k===5){
+ const pair=await api.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify'])
+ const mode={name:'ECDSA',hash:'SHA-256'},sig=await api.sign(mode,pair.privateKey,msg)
+ return Promise.all(['POP','PIT'].map(s=>api.verify(mode,pair.publicKey,sig,bytes(s))))
+ }
+ const key=()=>api.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ const A=await key(),iv=crypto.getRandomValues(new Uint8Array(12))
+ const opts={name:'AES-GCM',iv,additionalData:bytes(k===4?'A':'')}
+ const ct=await api.encrypt(opts,A,msg)
+ if(k===0)return [btoa('PIT'),hex(ct)]
+ const open=async (params,key,cipher)=>{
+ try{return new TextDecoder().decode(await api.decrypt(params,key,cipher))}
+ catch(e){if(e.name==='OperationError')return null;throw e}
+ }
+ if(k===2){
+ const iv2=iv.slice();iv2[11]^=1
+ const other={...opts,iv:iv2},ct2=await api.encrypt(other,A,msg)
+ return Promise.all([[opts,ct],[other,ct2]].map(async ([mode,buf])=>[hex(mode.iv),hex(buf),await open(mode,A,buf)]))
+ }
+ return [await open(k===4?{...opts,additionalData:bytes('B')}:opts,k===4?A:await key(),ct),await open(opts,A,ct)]
+}
+function mountCrypto(scene,l){
+ const {k,rows:r}=l.cryptoLab
+ scene.classList.add('cryptoModel');scene.setAttribute('data-verbatim','')
+ const tr=s=>turkish?lookup(s):s
+ const buttons=document.createElement('div')
+ buttons.className='choices';buttons.setAttribute('data-verbatim','')
+ const param=get('param0')
+ param.closest('.control').hidden=true
+ param.closest('.control').after(buttons)
+ for(let i=0;i<2;i++){
+ const button=document.createElement('button')
+ button.onclick=()=>{param.value=i;param.dispatchEvent(new Event('input'))}
+ buttons.append(button)
+ }
+ let a=0,proof,failed=false
+ function draw(v){
+ a=v
+ Array.from(buttons.children).forEach((button,i)=>{button.textContent=tr(r[4+i]);button.setAttribute('aria-pressed',String(i===a))})
+ const fg='#eee9ff',purple='#bea1ff',gold='#ffc27f',green='#71e0c5',muted='#c2b9da',accent=a?green:gold
+ const txt=(x,y,t,c=fg,n=22)=>label(x,y,t,c,n)
+ let out=txt(360,41,tr(r[3])+'   ·   '+tr(r[4+a]),purple,24)
+ if(k===3||k===2){
+ for(let i=0;i<2;i++){
+ let y=78+i*125
+ out+=rect(38,y,644,109,'#302747',15)
+ if(k===3){
+ let hash=proof?.[i*a]
+ out+=txt(96,y+64,i*a?'Pit':'PIT',fg,27)
+ for(let j=0;j<32;j++){
+ let num=hash?parseInt(hash.slice(j*2,j*2+2),16):0
+ out+=rect(161+j%16*31,y+18+Math.floor(j/16)*38,27,33,hash?'hsl('+num*1.4+',63%,'+(53+num%24)+'%)':'#584873',5)
+ }
+ }else if(!i||a){
+ const d=proof?.[i]
+ out+=txt(100,y+64,'PIT',fg,25)+txt(390,y+42,'IV   '+(d?d[0]:'…'),gold,19)+txt(390,y+80,'AES-GCM   '+(d?d[1].slice(0,24)+'…':'…'),green,19)
+ }else out+=txt(360,y+62,say('Tap to send another copy','Tekrar göndermek için dokun'),muted)
+ }
+ }else{
+ const mid=['Base64','AES-GCM','','','AES-GCM','ECDSA'][k]
+ const left=k===5?'PIT':k===4?tr(r[5]):k===1?tr(r[5]):'PIT'
+ const right=k===0?proof?.[a]?.slice(0,9)+(a?'…':''):k===5?(a?'PIT':'POP'):proof?.[a]||'•••'
+ for(let x of [120,600])out+=rect(x-87,129,174,105,'#352b50',18)
+ out+=txt(120,192,left,fg,25)+txt(600,192,proof?right:'…',accent,k===0?20:28)
+ out+='<path d="M210 180H510" stroke="#9880c6" stroke-width="4" stroke-dasharray="9 10" class="parcelFlow"/>'
+ out+=dot(360,180,64,'#48346a')
+ if(k===5)out+='<path d="M327 197Q350 126 353 175T387 164L390 192M328 207H392" stroke="#8ce9d0" stroke-width="5" fill="none" stroke-linecap="round"/>'
+ else if(k===0&&!a)out+=txt(360,189,'Aa',fg,35)
+ else out+='<path d="M340 179V160a20 20 0 0 1 40 0v'+(a&&k!==0?'1':'19')+'" fill="none" stroke="'+accent+'" stroke-width="8"/>'+rect(328,172,64,45,accent,8)+dot(360,193,6,'#251c35')
+ out+=txt(360,88,k===0&&a?'AES-GCM':mid,muted)+txt(360,282,tr(r[6+a]),accent,25)
+ }
+ const extra=failed?say('Illustration only · browser crypto unavailable','Yalnızca çizim · tarayıcı kriptografisi kullanılamıyor'):!proof?'…':k===3?say('SHA-256   ·   32 bytes × 8 = 256 bits','SHA-256   ·   32 bayt × 8 = 256 bit'):k===2?(a?'PIT   =   PIT':'PIT'):k===5?(proof[a]?'✓ ECDSA  ·  P-256':'✕ ECDSA  ·  P-256'):k===0?(a?'AES-GCM  ·  256 bit':'PIT  →  UElU'):(proof[a]?'✓ AES-GCM':'✕ AES-GCM')
+ out+=txt(360,355,extra,muted,18)
+ scene.innerHTML=bigCanvas(out)
+ }
+ cryptoDemo(k).then(v=>{proof=v;draw(a)}).catch(()=>{failed=true;draw(a)})
+ return draw
+}
 definePrep()
+defineCrypto()
 groups[0].desc='Build numbers with beads, picture them without looking, then practice mental speed. Next up is negative numbers.'
 trWords[groups[0].desc]='Boncuklarla sayı oluştur, bakmadan zihninde canlandır ve işlem hızını geliştir. Ardından negatif sayılara geç.'
 manualPit.add(groups[0].desc)
