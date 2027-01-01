@@ -1,6 +1,6 @@
 # Pit
 
-Pit is a bilingual interactive learning site in English and Turkish. Begin with mental abacus, then explore negative numbers, algebra, science, circuits and programming. Each lesson combines an explanation, a prediction and a model you can change.
+Pit is a bilingual interactive learning site in English and Turkish. Begin with mental abacus, then explore negative numbers, algebra, science, circuits and programming. Each lesson opens with a title. Continue through explanations, interactive models and three short checks. Answer first to see the reasoning. Chapter tests combine questions across lessons. Use Resume on the learning path to return to your saved page.
 
 ## Open Pit
 
@@ -15,3 +15,4 @@ The outputs folder contains a standalone copy and a Windows launcher. With Java 
 ## Publishing
 
 GitHub Pages can serve the root of main. Keep index.html in sync with outputs/Pit.html when updating lessons.
+
