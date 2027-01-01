@@ -128,6 +128,34 @@ main:has(.studio){max-width:1040px;padding:4px 22px 52px}
 .archiveRail{padding:20px 8px;flex-wrap:wrap}.archiveRail button.active{color:#251a38;background:#cfb8ff}.archivePage{background:#e7d9bb;color:#302132;text-align:left;margin:4px auto 18px;padding:28px;width:90%;border-radius:6px;box-shadow:0 5px 0 #987e5d;min-height:178px}.archivePage p,.archivePage small,.archivePage h2{color:#36263d!important}.archivePage h2{font-family:Georgia,serif;margin:12px 0}.archivePage p{line-height:1.55}
 @media(max-width:500px){.museumAsk{padding:14px}.archiveRail button{font-size:13px;padding:9px}.tapes b{letter-spacing:.04em}.signal small{font-size:10px}.museumFoot small{font-size:11px}.museumFoot button{white-space:nowrap}.museumGoal{font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.wheelSlot div{animation:stepWheel .22s ease-out}@keyframes stepWheel{from{transform:translateY(14px)}to{transform:translateY(-14px)}}}
+body:has(.studio)>header,body:has(.studio) #saveInfo,.studio .titleRow small,.studio .trail,.studio .peek,.reader .lightActions{display:none!important}
+.studio .crumb{display:flex;justify-content:flex-end;align-items:center;margin:0 auto!important;width:100%}
+.studio .crumb .plain{font-size:26px!important;width:44px;height:44px;padding:0;line-height:1}
+.studio.reader{max-width:940px;margin:auto}
+#book{margin:clamp(40px,20vh,220px) auto 32px;max-width:715px;text-align:center}
+#book:has(.sample){margin-top:10px}
+#book h1,.studio .titleRow h1{line-height:1.16;font-size:clamp(30px,4vw,46px);text-align:center;letter-spacing:-.035em;outline:0;margin:0 auto 20px}
+#book p,.studio p.intro{font-size:clamp(17px,2.4vw,21px)!important;line-height:1.6!important;max-width:62ch;margin:0 auto 24px;color:#d5cde9!important;text-align:center}
+#book footer,.wheelBar,.wheelStory{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+#book footer{margin-top:28px}
+#book footer .primary{padding:15px 30px;font-size:18px}
+.sample{background:radial-gradient(ellipse at top,#2a2342,#171424);border-radius:24px;border:1px solid #453859;padding:12px;overflow:hidden}
+.reader #scene{max-width:590px;margin:auto;min-height:0!important;pointer-events:none}
+.reader #scene svg{max-height:36vh!important;max-width:100%}
+#caption{margin:8px auto;line-height:1.5;font-size:17px;max-width:56ch;text-wrap:pretty;overflow-wrap:anywhere}
+#book .swapExample,.wheelBar button{padding:9px 13px;font-size:14px}
+.wheelStory span{margin:40px 0;padding:28px 23px;background:linear-gradient(#584c75,#ddd4ed,#584c75);border-radius:10px;color:#231933;font:bold 50px monospace}
+.studio .titleRow{display:block!important;margin:0 auto}
+.studio .titleRow h1{font-size:32px;margin-bottom:10px}
+.studio:has(.radianWheel) .control>.flex{display:none!important}
+.studio .wheelBar{padding-bottom:12px;gap:5px}
+.studio #scene svg.radianWheel{filter:none!important}
+@media(prefers-reduced-motion:no-preference){
+#book,.studio .stageGrid,.sample #scene svg,.wheelStory span{animation:pageIn .45s ease-out both}
+.sample .radianWheel path:nth-of-type(2){animation:drawArc 1.5s ease-out both;stroke-dasharray:900}
+@keyframes drawArc{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes pageIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}}
+#book h1:focus{outline:none!important}.studio .sceneArea:has(.wheelBar){flex-direction:column}.studio .sceneArea:has(.wheelBar) #scene{width:100%}.studio .wheelBar{width:100%}.reader #scene:not(:has(svg)){overflow:auto}.reader .sample .board{margin:auto}
 </style>
 <div id="notice"></div><header><div><button class="brand" onclick="home()"><svg width="36" height="36" viewBox="0 0 36 36" fill="#fa6326"><rect x="2" y="2" width="32" height="32" rx="11"/><path d="M12 26V10H20A6 6 0 0 1 20 22H12" fill="none" stroke="#f7f8f0" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="27" r="2.6" fill="#f3c587"/></svg>Pit</button><nav></nav><div class="flex"><select id="pitLanguage" aria-label="Language / Dil" title="Language / Dil"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option></select><span class="streak"><svg width="22" height="24" viewBox="0 0 24 26"><path fill="#fc6628" d="M4 9Q4 14 7 13Q14 7 11 1Q19 4 18 12L21 9Q27 24 12 25Q-1 24 4 9"/><path fill="#ffd45b" d="M12 14Q4 23 12 24Q19 23 12 14"/></svg> <span id="days"></span></span><span id="mascot"></span></div></div></header><div data-verbatim style="text-align:right;padding:5px 4%;font-size:13px;color:#315f56" id="saveInfo" role="status">…</div><main></main>
 <script>
@@ -233,8 +261,7 @@ function rememberQuiz(){
  save()
 }
 function resumePit(id){
- if(data.quizzes?.[id])checks(id)
- else learn(id)
+ learn(id)
 }
 function day(date=new Date()){return [date.getFullYear(),date.getMonth()+1,date.getDate()].join('-')}
 function week(date=new Date()){date.setDate(date.getDate()-(date.getDay()+6)%7);return day(date)}
@@ -829,147 +856,6 @@ function splitTriangle([h,b]){
  const k=27,left=360-b*k/2,top=330-h*k,right=left+b*k
  return bigCanvas(rect(left,top,k*b,k*h,'#e3e1f6',0)+'<path d="M'+left+' '+top+'V330H'+right+'Z" fill="#593ac0"/>'+many(b+1,i=>line(left+i*k,top,left+i*k,330,'#b1aad3',1))+many(h+1,i=>line(left,top+i*k,right,top+i*k,'#b1aad3',1))+line(left,top,right,330,'#976223',4)+label(360,362,b,'#191532',23)+label(left-27,335-h*k/2,h,'#191532',23)+dot(left,top,10,'#bd502f')+dot(right,330,10,'#bd502f'))
 }
-function predictionFor(l,m,round){
- if(l.cryptoLab)return cryptoRound(l,round)
- const id=l.id,bead=m.kind==='beads',controls=m.controls
- const base=bead?[m.start]:controls.map(c=>c.value)
- const tr=s=>{const raw=String(s).replace(/-?\d+\.\d{5,}/g,n=>roundTo(+n));return turkish?trLine(raw):raw}
- const nice=n=>String(n).replace(/^-/, '−')
- function result(a){
- const [s,why]=m.run(...a)
- let value=String(s)
- if([224,225,226,227,228,229,230,231,236,239,240,241,242,253,254,255,256,257,258,259].includes(id))value=value.split('=').pop().trim()
- if(id===16)value=String(roundTo(a[0]**2))
- if(id===223)value=a[0]<-3?' < −3':a[0]===-3?' = −3':' > −3'
- if(id===222)value=nice(a[0])+' °C'
- if(id===20)value=String(2*a[0]+a[1])
- if(id===61)value=a[0]===a[1]*a[2]?'●':a[0]>a[1]*a[2]?'→':'←'
- if(id===26)value=String(a[0]*a[1]/2)
- if(id===120)value=String((2*a[0]-6)**2)
- return {a,value,why,s}
- }
- let sample=result(base),pool=[sample]
- const fixed={32:[90],33:[90],64:[35],121:[2],190:[80,5],26:[8,6],222:[-2],223:[-5],224:[-5],225:[-5],226:[-4],227:[4],228:[4],229:[-2,-3],230:[9],231:[.5],20:[2,1],61:[3,2,2],120:[2,.1]}
- const add=a=>{const item=result(a);if(!pool.some(v=>v.value===item.value))pool.push(item)}
- if(!round&&fixed[id]&&fixed[id].every((n,i)=>n>=controls[i].min&&n<=controls[i].max))add(fixed[id])
- if(bead){
- const n=id===0?1+round%9:10+round%90+(id===1?100*(1+round%9):0)
- const target=n===base[0]?n+1:n
- const others=[target+(target%10>=5?-5:5),target+(target%10>=2?-1:1)]
- const choices=[target,...others].map(String)
- const start=round%3;choices.push(...choices.splice(0,start))
- return {sample,right:result([target]),choices,tr,setup:()=>'',prompt:()=>say('What number do the rods show?','Çubuklar hangi sayıyı gösterir?'),reason:()=>Math.floor(target/100)*100+' + '+Math.floor(target/10)%10*10+' + '+target%10+' = '+target}
-}
- else for(let j=0;j<controls.length;j++){
- const i=(j+round)%controls.length,c=controls[i]
- const step=c.step<1?Math.max(c.step,Math.min(1,(c.max-c.min)/4)):c.step
- for(let x of [c.value+step,c.value-step,c.min,c.max,c.min+(c.max-c.min)/2,c.min+c.step*2,c.max-c.step*2]){
- x=roundTo(c.min+c.step*Math.round((x-c.min)/c.step))
- if(x<c.min||x>c.max)continue
- const a=base.slice();a[i]=x;add(a)
- }
- }
- if(pool.length<2)add(findGoal(m))
- let right=pool[1+round%Math.max(1,pool.length-1)]||sample
- const opts=[right,...pool.filter(x=>x!==right)].slice(0,3).map(x=>x.value)
- const [a,b]=right.a
- let prompt=()=>say('Which result will the simulation show?','Simülasyon hangi sonucu gösterecek?')
- let setup=()=>controls.map((c,i)=>tr(c.name)+' = '+nice(right.a[i])).join('   ·   ')
- let reason=()=>tr(right.why||right.s)
-
- if(id===26){setup=()=>'';prompt=()=>say('Base '+b+', perpendicular height '+a+'. How many square units are in the triangle?','Taban '+b+', dik yükseklik '+a+'. Üçgenin alanı kaç birim kare?');opts.splice(0,3,String(a*b/2),String(a*b),String((a+b)/2),String(a*b+1),String(a*b+2));reason=()=>say('The rectangle holds '+b+' × '+a+' = '+b*a+' squares. Each matching half covers '+a*b/2+'.','Dikdörtgen '+b+' × '+a+' = '+b*a+' kare içerir. Eş yarımlardan her biri '+a*b/2+' kare kaplar.')}
- if(id===16)prompt=()=>say('How many square units fit inside?','İçine kaç birim kare sığar?')
- if(id===20)prompt=()=>say('How high is the line at x = 2?','x = 2 için doğrunun yüksekliği kaçtır?')
- if(id===61){prompt=()=>say('After they stick, do the carts move left, stop (●), or move right?','Birleşince arabalar sola mı gider, durur mu (●), sağa mı gider?');opts.splice(0,3,'←','●','→')}
- if(id===120)prompt=()=>say('What is the squared mistake before training?','Eğitimden önce hatanın karesi kaç?')
- if(id===222){setup=()=>'';prompt=()=>say('Start at 3 °C. '+(a<3?'Cool down by '+(3-a):'Warm up by '+(a-3))+' degrees. Where do you land?','3 °C ile başla. '+Math.abs(a-3)+' derece '+(a<3?'soğursa':'ısınırsa')+' sıcaklık kaç olur?');reason=()=>say('Move '+Math.abs(3-a)+' ticks '+(a<3?'left':'right')+' from 3. ','3’ten '+Math.abs(3-a)+' çizgi '+(a<3?'sola':'sağa')+' git. ')+tr(right.why)}
- if(id===223)prompt=()=>say('How does x compare with −3?','x ile −3 nasıl karşılaştırılır?')
- if(id===224)prompt=()=>say('How far is x from zero?','x sıfıra ne kadar uzak?')
- if([225,226,227,228,229,230,231,236,239,240,242,253,254,255].includes(id)){setup=()=>String(right.s).split('=')[0]+' = ?';prompt=()=>say('Where will you end up?','Hangi sonuca ulaşırsın?')}
- if(id===229)reason=()=>say('Each jump is worth '+Math.abs(b)+'. ','Her sıçrayış '+Math.abs(b)+' birim. ')+(a<0?say('Reverse the direction. ','Yönü tersine çevir. '):'')+right.why+' = '+right.value
- if(m.kind==='trace'){prompt=()=>say('What will the display show at this step?','Vurgulanan satır çalışınca ne değişir?');setup=()=>say('Step ','Adım ')+(a+1)}
- if(id===32||id===33||id===64){
- prompt=()=>id===32?say('How many radians is this turn?','Bu dönüş kaç radyan?'):id===33?say('What is the signed vertical position of the point?','Noktanın merkeze göre yüksekliği kaç?'):say('How many degrees from the normal is the reflected ray?','Yansıyan ışın normalle kaç derece açı yapar?')
- if(id===64)opts.splice(0,3,right.value,...[90-a,a/2,90,0].map(n=>n+'° reflected'))
- }
- if(id===190||id===121){
- const first=id===190?parseFloat(sample.s):6,last=id===190?parseFloat(right.s):+right.s.split(' ').pop()
- const choices=['↓','＝','↑']
- right.value=choices[Math.sign(last-first)+1];opts.splice(0,3,...choices)
- prompt=()=>id===190?say('Compared with 28% daylight at 5 V, will the sensor voltage fall, stay the same or rise?','%28 gün ışığı ve 5 V durumuna göre sensör gerilimi düşer mi, aynı mı kalır, artar mı?'):say('Compared with equal votes, does the output fall, stay at 6 or rise?','Eşit oylara göre sonuç düşer mi, 6 kalır mı, artar mı?')
- reason=()=>id===190?say('The fixed resistor gets a fraction of the battery voltage. ','Sabit direnç pil geriliminin bir payını alır. ')+roundTo(first)+' V → '+roundTo(last)+' V. '+tr(right.why):tr(meaning(id,right.a,right.s,right.why,m.run(...right.a)[3])[1])
- }
- if(id===232){right.value=String(24%a);opts.splice(0,3,right.value,'0','1','2');prompt=()=>say('How many tiles remain after full rows of width n?','n taşlık tam sıralardan sonra kaç taş artar?')}
- if(id===233){right.value=String(Array.from({length:a},(_,i)=>i+1).filter(n=>a%n===0).length);opts.splice(0,3,right.value,'2','3','4');prompt=()=>say('How many positive factors does n have?','n sayısının kaç pozitif çarpanı var?')}
- if(id===234){right.value=12%a+' , '+18%a;opts.splice(0,3,right.value,'0 , 0','0 , 2','2 , 0');prompt=()=>say('How many pieces are left over from 12 and 18, in that order?','Sırasıyla 12 ve 18 parçadan kaç tane artar?')}
- if(id===235){right.value=String(+(a%4===0)+(a%6===0));opts.splice(0,3,'0','1','2');prompt=()=>say('How many lights flash at this second?','Bu saniyede kaç ışık yanar?')}
- if([238,247].includes(id)){right.value=String(a*(id===238?6:60));opts.splice(0,3,right.value,String(a*3),String(a*10),'6','60');prompt=()=>id===238?say('How far do you travel in kilometers?','Kaç kilometre yol alırsın?'):say('How many kilometers per hour is that?','Bu saatte kaç kilometredir?')}
- if(id===241)setup=()=>right.why.split('=')[0]+' = ?'
- if(id===246){right.value=String(1-2*a);opts.splice(0,3,right.value,String(1+2*a),String(-2*a),'0','1');prompt=()=>say('What is −2x + 1?','−2x + 1 kaçtır?')}
- if(id===248){right.value=(a===0||b===0)?'0':a>0?(b>0?'I':'IV'):(b>0?'II':'III');opts.splice(0,3,'I','II','III','IV','0');prompt=()=>say('Which quadrant? Choose 0 for a point on an axis.','Hangi bölge? Eksen üzerindeki nokta için 0 seç.');reason=()=>say('Count counterclockwise from the top right. ','Sağ üstten başlayıp saat yönünün tersine say. ')+right.s}
- if([249,250,251,252,259].includes(id)){
- const rule={249:'Δy ÷ 2',250:'2 × 2 + b',251:'x + 1',252:'2x − 1',259:'(x + 2)(x − 3)'}[id]
- const n=({249:a/2,250:4+a,251:a+1,252:2*a-1,259:(a+2)*(a-3)})[id]
- right.value=String(n);opts.splice(0,3,String(n),String(n+1),String(n-2))
- prompt=()=>rule+' = ?';reason=()=>rule.replaceAll(id===249?'Δy':id===250?'b':'x','('+a+')')+' = '+n
- }
- if(id===260){prompt=()=>say('Where is the turning point?','Dönüm noktası nerede?');setup=()=>'y = (x − ('+a+'))² + ('+b+')'}
- const choices=[...new Set(opts)].slice(0,id===248?5:3)
- if(!choices.includes(right.value))choices[0]=right.value
- for(let i=choices.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
- return {prompt,setup,choices,right,sample,reason,tr}
-}
-function mountRound(l,m,apply,refresh){
- const box=get('forecast'),id=l.id
- const stage=box.closest('.studio'),beads=m.kind==='beads'
- let studying=!beads,round=beads?Math.floor(Math.random()*900):0,q=predictionFor(l,m,round),pick=null
- const saved=data.labPicks?.[id]
- const example=document.createElement('p')
- example.className='example'
- example.setAttribute('data-verbatim','')
- if(!l.cryptoLab&&!concepts[id]&&!l.prep&&m.kind!=='beads')box.closest('.stageGrid').before(example)
- if(saved&&!beads){round=(saved.round||0)+1;q=predictionFor(l,m,round)}
- function paint(){
- const {prompt,setup,choices,right,reason,tr}=q
- if(example.isConnected){
- const {sample}=q
- const inputs=m.controls.map((c,i)=>tr(c.name)+' = '+sample.a[i]).join(', ')
- const how=tr(sample.why||'')
- example.textContent=say('For example, with ','Örnek ayarlar • ')+inputs+say(', the model shows ',' → ')+tr(sample.s)+(how&&how!==tr(sample.s)?'  ·  '+how:'')
- }
- const answered=pick!==null,ok=pick===right.value
- const button=(code,text,cls='')=>'<button class="'+cls+'" data-action="'+code+'">'+esc(text)+'</button>'
- stage.classList.toggle('guessing',!answered&&!studying)
- stage.classList.toggle('rodQuestion',beads&&!answered&&!studying)
- if(studying){
- box.innerHTML='<div class="choices">'+button('predict',say('Make a prediction →','Tahmin et →'))+'</div>'
- return
- }
- if(beads&&!answered){
- const old=onBeadChange;onBeadChange=null
- try{board(right.a[0],true)}finally{onBeadChange=old}
- }
- box.innerHTML='<div class="forehead">'+say('Predict','Tahmin et')+'</div><strong>'+esc(prompt())+'</strong><div class="settings">'+esc(setup())+'</div>'+
- (answered?'<p aria-live="polite"><b>'+(ok?say('Correct','Doğru'):say('You chose ','Seçimin ')+esc(tr(pick))+' · '+say('Answer','Cevap'))+'  '+esc(tr(right.value))+'</b>  '+esc(reason())+'</p><div class="choices">'+button('before',say('Compare start','Başlangıçla karşılaştır'))+button('load',say('Show answer ↓','Cevabı göster ↓'))+button('again',say('Try another','Başka soru'))+'</div>':'<div class="choices">'+choices.map((x,i)=>button(i,tr(x))).join('')+'</div>')
- }
- box.onclick=e=>{
- const action=e.target.closest('button')?.dataset.action
- if(action==null)return
- if(action==='predict'){studying=false;paint();return}
- if(action==='again'){pick=null;const old=q.setup()+q.right.value;for(let tries=0;tries<8;tries++){q=predictionFor(l,m,++round);if(q.setup()+q.right.value!==old)break}paint();return}
- if(action==='before'){apply(q.sample.a);return}
- if(action!=='load'){
- pick=q.choices[+action]
- data.labPicks??={}
- data.labPicks[id]={pick,round,correct:pick===q.right.value}
- save();paint()
- }
- apply(q.right.a)
- if(action==='load')get('scene').scrollIntoView({block:'center',behavior:'smooth'})
- }
- box.refresh=()=>{paint();refresh()}
- paint()
-}
 function addDials(m,values,change){
  return m.controls.map((c,i)=>{
  const el=document.createElement('div')
@@ -995,11 +881,11 @@ function experiment(id){
  const prior=data.draft?.[id]
  const values=m.controls.map((c,i)=>Number.isFinite(prior?.[i])&&prior[i]>=c.min&&prior[i]<=c.max?prior[i]:c.value)
  const isBoard=kind==='beads',motion=['cars','wave','wheel'].includes(kind)
- const quick=concepts[id]?.[0]||simple[id]||l.body
+ const quick=id===32?say('Drag the gold dot around the circle to turn. Drag the green dot sideways to resize the radius.','Dönmek için altın renkli noktayı çember boyunca sürükle. Yarıçapı değiştirmek için yeşil noktayı yatay sürükle.'):concepts[id]?.[0]||simple[id]||l.body
  const full=quick!==l.body
  const options=m.controls.map((c,i)=>`<div class="control"><label for="param${i}">${c.name} <input type="number" id="value${i}" aria-label="${c.name} exact value" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"></label><div class="flex"><button aria-label="Decrease ${c.name}" onclick="shiftParam(${i},-1)">−</button><input type="range" id="param${i}" min="${c.min}" max="${c.max}" step="${c.step}" value="${c.value}"><button aria-label="Increase ${c.name}" onclick="shiftParam(${i},1)">+</button></div></div>`).join('')
  show(0,`<article class="studio">${navigation(l)}
- <div class="titleRow"><div><small>${l.group.name} &nbsp; / &nbsp; ${l.group.list.indexOf(l)+1} of ${l.group.list.length}</small><h1>${l.name}</h1></div></div><p class="intro">${esc(quick)}</p><div class="stageGrid"><div class="stageLeft"><div id="forecast" data-verbatim></div><div class="sceneArea"><div id="scene">${isBoard?'<div id="board"></div>':''}</div></div>
+ <div class="titleRow"><div><small>${l.group.name} &nbsp; / &nbsp; ${l.group.list.indexOf(l)+1} of ${l.group.list.length}</small><h1>${l.name}</h1></div></div><p class="intro">${esc(quick)}</p><div class="stageGrid"><div class="stageLeft"><div class="sceneArea"><div id="scene">${isBoard?'<div id="board"></div>':''}</div></div>
  <div class="readout"><div id="reading"></div><div id="reason"></div></div>
  ${motion?`<div class="transport"><button id="playModel" class="primary">▶ Play</button><input id="timeline" aria-label="Playback position" type="range" min="0" max="1" value="0" step="0.001"><select id="speedModel" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select></div>`:''}
  <div class="knobs">${options}${id===120?'<button id="train">Train once</button> <button id="autoTrain">Keep training</button>':''}
@@ -1011,7 +897,7 @@ function experiment(id){
  </div></div>
  <div class="deeper">${isBoard?'<button class="guideOpen" onclick="flash()">Flash recall</button>':''}${guideButton(id)}${full?'<details><summary>Go deeper · '+esc(l.name)+'</summary><p>'+esc(l.body)+'</p></details>':''}
  ${id>=119&&id<=122||expanded.get(id)===119?'<button onclick="wordLab()">Train a word predictor →</button>':extra(l)}
- ${id>=23&&id<=26?'<button onclick="teachGeometry('+id+')">Explore the visual proof</button>':''}</div>${pathway(l)}${peekLesson(l)}</article>`)
+ ${id>=23&&id<=26?'<button onclick="teachGeometry('+id+')">Explore the visual proof</button>':''}</div></article>`)
  const scene=get('scene'),stage=document.querySelector('.studio')
  let solved=!!data.explored?.includes(id),t=0,running=false,request=0,last=0,auto=false,trainingTime=0
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -1025,19 +911,20 @@ function experiment(id){
  }
  const paintCrypto=l.cryptoLab?mountCrypto(scene,l):null
  const paintBench=kind==="lamp"?mountBench(scene,id,values,change):null
- const smooth=!reduced&&(continuousIds.has(id)||id===16||expanded.has(id)&&m.controls[0].step<1)
+ let radius=6
+ const smooth=id!==32&&!reduced&&(continuousIds.has(id)||id===16||expanded.has(id)&&m.controls[0].step<1)
  get('evaluate').disabled=!solved
  function render(){
  const [result,why,,p]=m.run(...current)
  if(paintCrypto)paintCrypto(current[0]);else if(paintBench)paintBench(current)
  else if(!isBoard){
- const svgOutput=id===26?splitTriangle(current):l.prep?prepDraw(...p).svg:illustration(id,kind,current,p)||customScene(id,kind,current,p,t)
+ const svgOutput=id===32?radPicture(current[0],radius):id===26?splitTriangle(current):l.prep?prepDraw(...p).svg:illustration(id,kind,current,p)||customScene(id,kind,current,p,t)
  if(scene.dataset.kind==='trace'&&scene.innerHTML===svgOutput)return
  if(motion||kind==='straight'||kind==='focus'||kind==='weight')svgFrame(scene,svgOutput)
  else scene.innerHTML=svgOutput
  }
  const neat=s=>String(s).replace(/-?\d+\.\d{5,}/g,n=>roundTo(+n))
- const [summary,detail]=meaning(id,current,result,why,p)
+ const [summary,detail]=id===32?radText(current[0],radius):meaning(id,current,result,why,p)
  if(get('reading').textContent!==neat(summary))get('reading').textContent=neat(summary)
  if(get('reason').textContent!==neat(detail))get('reason').textContent=neat(detail)
  }
@@ -1115,7 +1002,7 @@ function experiment(id){
  get('train').onclick=train
  get('autoTrain').onclick=()=>{auto=!auto;get('autoTrain').textContent=auto?'Pause':'Keep training';schedule()}
  }
- get('resetModel').onclick=()=>{
+ get('resetModel').onclick=()=>{radius=6;
  if(motion){t=0;play(false);get('timeline').value=0}
  if(auto){auto=false;get('autoTrain').textContent='Keep training'}
  if(isBoard)board(m.start)
@@ -1140,22 +1027,10 @@ function experiment(id){
  }
  scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);drag(e)}
  scene.onpointermove=e=>{if(scene.hasPointerCapture(e.pointerId))drag(e)}
- }else if(!paintBench&&id!==25&&id!==49)interactions(id,m,values,change)
- artTouch(id,m,values,change,scene)
+ }else if(id===32)bindWheel(scene,values,change,(r,delta)=>{radius=delta?Math.max(4,Math.min(8,roundTo(radius+r))):r;render()});else if(!paintBench&&id!==25&&id!==49)interactions(id,m,values,change)
+ if(id!==32)artTouch(id,m,values,change,scene)
  dials=addDials(m,values,change)
- mountRound(l,m,a=>{
- demo=true
- try{
- if(isBoard)board(a[0])
- else{
- if(motion){play(false);t=0;get('timeline').value=0}
- if(auto)get('autoTrain').click()
- a.forEach((n,i)=>values[i]=n)
- current=values.slice();sync();render()
- if(kind==='cars'&&!reduced)play(true)
- }
- }finally{demo=false}
- },render)
+ scene.refreshLive=()=>render()
  const solution=findGoal(m)
  get("hint").textContent=id===210?"Remove the upper five and add one lower bead.":id===211?"Clear both nines and place one bead in the hundreds.":isBoard?['On the right rod, tap the upper bead and the third lower bead.','Build two hundreds, five tens, three ones.','Set the right rod to three.','Use the five bead plus two ones.','Add one ten and remove two ones.','Trade one ten for ten ones, then take eight away.','Remove the upper tens bead.','Picture 25, then take four away.'][id]:kind==='trace'?'Tap the code to move one step.':'Try '+solution.map((v,i)=>m.controls[i].name+' = '+v).join(' and ')+'.'
  render()
@@ -1183,7 +1058,152 @@ function shiftParam(i,sign){
  if(sign===1)slider.stepUp();else slider.stepDown()
  slider.dispatchEvent(new Event('input'))
 }
-function learn(id){experiment(id)}
+function navigation(l){return '<div class="crumb"><button class="plain" onclick="library()" aria-label="'+say('All lessons','Tüm dersler')+'">×</button></div>'}
+function radPicture(deg,r=6){
+ const a=deg*Math.PI/180,R=r*18,x=286+R*Math.cos(a),y=182-R*Math.sin(a)
+ const arc=deg===360?'M'+(286+R)+' 182a'+R+' '+R+' 0 1 0 '+(-2*R)+' 0a'+R+' '+R+' 0 1 0 '+(2*R)+' 0':'M'+(286+R)+' 182A'+R+' '+R+' 0 '+Number(deg>180)+' 0 '+x+' '+y
+ return '<svg viewBox="0 0 640 370" class="radianWheel" style="width:100%;max-height:47vh;display:block" role="img" aria-label="'+say('A circle with the selected arc in gold','Seçilen yayın altın renginde olduğu bir çember')+'"><circle cx="286" cy="182" r="'+R+'" fill="#28203f" stroke="#605481" stroke-width="3"/><path d="'+arc+' L286 182Z" fill="#9980f433"/><path d="'+arc+'" fill="none" stroke="#ffc787" stroke-width="9" stroke-linecap="round"/><path d="M286 182L'+x+' '+y+'" stroke="#d2baff" stroke-width="4"/><path d="M286 182h'+R+'" stroke="#7aebcd" stroke-width="5"/><circle cx="286" cy="182" r="6" fill="#fff"/><g fill="#7aebcd" data-size="1"><circle cx="'+(286+R*.62)+'" cy="182" r="25" opacity=".2"/><circle cx="'+(286+R*.62)+'" cy="182" r="12"/></g><circle cx="'+x+'" cy="'+y+'" r="23" fill="#ffc78733"/><circle cx="'+x+'" cy="'+y+'" r="13" stroke="#29203d" stroke-width="3" fill="#ffc787"/><g font-size="21" font-weight="650" text-anchor="middle"><text x="535" y="112" fill="#ffc787">'+say('Arc','Yay')+'</text><text x="535" y="145" fill="#ffc787" font-size="30">'+(a*r).toFixed(2)+'</text><text x="535" y="216" fill="#7aebcd">'+say('Radius','Yarıçap')+'</text><text x="535" y="249" fill="#7aebcd" font-size="30">'+r+'</text><text x="286" y="361" fill="#ede6ff">'+deg+'°</text></g></svg>'
+}
+function radText(d,r){
+ const a=d*Math.PI/180
+ return [(d===180?'π ≈ ':d===360?'2π ≈ ':d===90?'π/2 ≈ ':'')+a.toFixed(3)+' rad',say('Arc length ÷ radius','Yay uzunluğu ÷ yarıçap')+' ≈ '+(a*r).toFixed(2)+' ÷ '+r+'. '+say('A bigger circle stretches both lengths equally, so the angle stays the same.','Çember büyüdüğünde iki uzunluk da aynı oranda artar. Bu yüzden açı aynı kalır.')]
+}
+function bindWheel(scene,v,set,resize){
+ scene.style.touchAction='none';scene.style.cursor='grab'
+ let size=false
+ function move(e){
+ const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(scene.querySelector('svg').getScreenCTM().inverse())
+ if(size)return resize(Math.min(8,Math.max(4,Math.round((pt.x-286)/(.62*18)*10)/10)))
+ let a=(Math.atan2(182-pt.y,pt.x-286)*180/Math.PI+360)%360
+ if(a<5&&v[0]>300)a=360
+ else if(a>355&&v[0]<60)a=0
+ if(Math.abs(a-90*Math.round(a/90))<1.6)a=90*Math.round(a/90)
+ set(0,a)
+ }
+ scene.onpointerdown=e=>{size=!!e.target.closest('[data-size]');scene.setPointerCapture(e.pointerId);if(!size)move(e)}
+ scene.onpointermove=e=>{if(scene.hasPointerCapture(e.pointerId))move(e)}
+ const bar=document.createElement('div')
+ bar.className='wheelBar';bar.dataset.verbatim=''
+ bar.innerHTML=[0,90,180,270,360].map(a=>'<button>'+a+'°</button>').join('')+'<button>− r</button><button>+ r</button>'
+ Array.from(bar.children).forEach((b,i)=>b.onclick=()=>i<5?set(0,i*90):resize(i===5?-1:1,true))
+ scene.after(bar)
+}
+const lessonContexts=`Beads turn arithmetic into patterns. With practice, you can picture a move before touching the frame.|Boncuklar işlemleri şekillere dönüştürür. Pratik yaptıkça hareketi abaküse dokunmadan zihninde canlandırabilirsin.
+Shopping and sharing both depend on knowing what one whole represents.|Alışverişte de paylaşırken de önce bir bütünün neyi temsil ettiğini bilmek gerekir.
+Algebra lets us reason about a number even when we only know how it relates to other numbers.|Cebir, yalnızca başka sayılarla ilişkisini bildiğimiz bir sayı hakkında düşünmemizi sağlar.
+Geometry turns a drawing into measurements you can use to build something that fits.|Geometri bir çizimi, parçaları birbirine uyan bir şey yapmak için kullanabileceğin ölçülere dönüştürür.
+A straight line can’t describe every pattern. A ball in flight, for instance, rises and falls.|Her örüntüyü düz bir çizgiyle anlatamayız. Örneğin havaya atılan top önce yükselir sonra düşer.
+A turning wheel connects angles to distances. Following one point on the rim reveals that connection.|Dönen bir tekerlek açı ile uzaklık arasında bağ kurar. Kenardaki bir noktayı izleyerek bu bağı görebilirsin.
+A speedometer tells you how fast you’re moving right now. Calculus explains how to get that from a changing position.|Hız göstergesi o andaki hızını gösterir. Kalkülüs bunu değişen konumdan nasıl bulabileceğimizi açıklar.
+Adding many small contributions can tell us how far a car traveled even when its speed kept changing.|Küçük katkıları toplamak, hızı sürekli değişen bir arabanın ne kadar yol aldığını bulmamızı sağlar.
+The same math that moves one point can move every corner of a 3D model.|Bir noktayı hareket ettiren matematik, üç boyutlu bir modelin her köşesini de hareket ettirebilir.
+On a hillside your height changes differently depending on which way you walk. Now several inputs matter at once.|Bir yamaçta yüksekliğin yürüdüğün yöne göre farklı şekilde değişir. Artık birden çok değişken önemlidir.
+A single observation can be misleading. Patterns become clearer when we compare many possible outcomes.|Tek bir gözlem yanıltabilir. Birçok olası sonucu karşılaştırdığımızda örüntüler netleşir.
+Mechanics connects what happens to an object with the forces acting on it.|Mekanik, bir cismin hareketiyle üzerine etki eden kuvvetler arasındaki bağı inceler.
+A ripple can travel across a pond while a leaf mostly bobs in place. Energy can move without carrying everything along.|Bir dalga göleti geçerken yaprak olduğu yerde sallanabilir. Enerji her şeyi yanında taşımadan ilerleyebilir.
+Chemists explain visible changes by following particles too small to see.|Kimyacılar gözle görebildiğimiz değişimleri göremeyeceğimiz kadar küçük parçacıkları izleyerek açıklar.
+Living things need matter, energy and instructions. Following where each goes helps explain how life works.|Canlıların maddeye, enerjiye ve bilgiye ihtiyacı vardır. Bunların izini sürmek yaşamı anlamamıza yardımcı olur.
+A flashlight needs a complete path from the battery through the lamp and back again.|Bir el fenerinin çalışması için pilden lambaya gidip geri dönen kesintisiz bir yol gerekir.
+Computers make decisions by combining tiny switches with two possible states.|Bilgisayarlar iki durumu olan küçük anahtarları birleştirerek karar verir.
+An Arduino can turn a reading from the world into an action like lighting a lamp.|Arduino çevreden aldığı bir ölçümü bir lambayı yakmak gibi bir eyleme dönüştürebilir.
+Following a Python program one line at a time shows exactly when a value changes.|Bir Python programını satır satır izlediğinde bir değerin ne zaman değiştiğini görebilirsin.
+C gives you direct control over how values are stored in memory.|C, değerlerin bellekte nasıl saklandığını doğrudan yönetmeni sağlar.
+In C++, how long an object lives determines when its resources are released.|C++ dilinde nesnenin ömrü kaynaklarının ne zaman serbest kalacağını belirler.
+Rust tracks who can use a value so that certain memory mistakes are caught before the program runs.|Rust bir değeri kimin kullanabileceğini izler ve bazı bellek hatalarını program çalışmadan yakalar.
+A computer sees source code as text. A language needs rules to turn that text into actions.|Bilgisayar kaynak kodunu metin olarak görür. Bir dil bu metni işlemlere dönüştürecek kurallara ihtiyaç duyar.
+A game builds the illusion of motion by updating its world many times a second.|Bir oyun dünyasını saniyede defalarca güncelleyerek hareket hissi yaratır.
+A language model uses the text so far to assign scores to possible next pieces of text.|Dil modeli önceki metni kullanarak sırada gelebilecek metin parçalarına puan verir.
+JavaScript lets a page respond when you click a button or change a value.|JavaScript bir düğmeye bastığında veya bir değeri değiştirdiğinde sayfanın tepki vermesini sağlar.
+Java uses types to describe what a value can hold and which operations it supports.|Java, değerlerin neler içerebileceğini ve hangi işlemleri desteklediğini türlerle ifade eder.
+Mental arithmetic gets easier when we break an awkward calculation into familiar pieces.|Zor bir işlemi tanıdık parçalara ayırınca zihinden hesap yapmak kolaylaşır.
+An equation records a balance. That balance helps us recover missing information.|Denklem bir dengeyi ifade eder. Bu denge eksik bilgiyi bulmamıza yardım eder.
+A graph shows how a small change in one quantity affects another.|Bir grafik bir nicelikteki küçük değişimin diğerini nasıl etkilediğini gösterir.
+Several measurements can constrain the same unknowns. We need values that fit them together.|Aynı bilinmeyenlere ilişkin birkaç ölçüm olabilir. Hepsine uyan değerler gerekir.
+A model keeps just enough of a real situation to explain a measurement.|Bir model gerçek bir durumun ölçümü açıklamaya yetecek özelliklerini içerir.
+Tiny changes among molecules can have visible effects throughout a living system.|Moleküllerdeki küçük değişiklikler canlı bir sistemin tamamında gözle görülür etkiler yaratabilir.
+Each component affects the rest of a circuit because the components share paths and connections.|Devre elemanları ortak yollar ve bağlantılar kullandığı için birbirini etkiler.
+An algorithm is a repeatable way to solve a problem even when the input changes.|Algoritma, girdi değişse bile aynı problemi çözmek için izlenebilen adımlardır.
+Real programs have many moving parts. Tracking the order of events helps explain unexpected results.|Programlar birçok parçadan oluşur. Olayların sırasını izlemek beklenmeyen sonuçları açıklamaya yardım eder.
+A neural network turns inputs into outputs through many small calculations.|Sinir ağı girdileri birçok küçük işlemle çıktılara dönüştürür.
+Temperatures below freezing and floors below street level both need a way to describe the other side of zero.|Sıfırın altındaki sıcaklıklar ve yer altındaki katlar sıfırın diğer tarafını anlatmayı gerektirir.
+Packing objects into equal rows reveals which numbers divide a total exactly.|Nesneleri eşit sıralara dizmek, toplamı hangi sayıların kalansız böldüğünü gösterir.
+A recipe that tastes the same at twice the size keeps the same ratios.|İki katına çıkarıldığında tadı değişmeyen bir tarifte oranlar aynı kalır.
+A letter stands in for a number. We can work backward from a known result to find it.|Bir harf bir sayının yerini tutar. Bilinen sonuçtan geriye giderek onu bulabiliriz.
+Rates let us compare changes even when the measurements cover different distances or times.|Değişim oranları farklı mesafe veya sürelerdeki ölçümleri karşılaştırmamızı sağlar.
+A function is a rule that gives exactly one output for each allowed input.|Fonksiyon izin verilen her girdiye tam bir çıktı veren kuraldır.
+Repeated multiplication describes how something grows when it doubles again and again.|Tekrarlı çarpma bir şeyin art arda iki katına çıktığında nasıl büyüdüğünü anlatır.
+The curved path of a thrown ball is one place a quadratic model is useful.|Havaya atılan bir topun eğri yolu ikinci dereceden bir modelin işe yaradığı örneklerden biridir.
+Digital messages travel through computers we don’t control. Cryptography helps protect them along the way.|Dijital mesajlar kontrol etmediğimiz bilgisayarlardan geçer. Kriptografi yolda onları korumaya yardım eder.
+Before electronic computers became common, operators used mechanical wheels and electrical contacts to process messages.|Elektronik bilgisayarlar yaygınlaşmadan önce operatörler mesajları işlemek için mekanik çarklar ve elektrik bağlantıları kullanırdı.`.split('\n')
+function lessonWords(l){
+ const id=l.id, tr=s=>turkish?trLine(String(s)):String(s)
+ if(id===32)return [say('A radian measures a turn. Imagine cutting a piece of string from the center of a wheel to its rim. That length is the radius.','Radyan dönüş miktarını ölçer. Bir tekerleğin merkezinden kenarına kadar bir ip kestiğini düşün. Bu uzunluğa yarıçap denir.'),say('Bend that string along the rim. The turn from one end to the other is one radian. A full rim fits 2π radii, so half a turn is π radians.','İpi çemberin üzerine bükerek yerleştir. Merkezden bakınca ipin iki ucu arasındaki açı bir radyandır. Tam çembere 2π yarıçap sığar. Yarım tur bu yüzden π radyandır.')]
+ if(id===263)return [say('Imagine sending the same message twice. A nonce is a value used once with a key. It gives each encryption its own starting point.','Aynı mesajı iki kez gönderdiğini düşün. Nonce, aynı anahtarla yalnızca bir kez kullanılan bir değerdir. Her şifreleme farklı bir noktadan başlar.'),say('Both notes say PIT. The sender keeps the same key but gives the second note a fresh number, marked IV here. Watch the encrypted letters and numbers change.','İki notta da PIT yazıyor. Gönderen aynı anahtarı kullanıyor ama ikinci nota burada IV ile gösterilen yeni bir sayı veriyor. Şifreli metnin nasıl değiştiğini izle.')]
+ if(id===0)return [say('An abacus lets you see a number as a pattern of beads. Practicing those patterns gives you a picture you can eventually move in your head.','Abaküs, sayıları boncuk dizileri olarak görmeni sağlar. Bu dizilere alıştıkça boncukları zihninde hareket ettirebilirsin.'),say('Start with the rod on the right. Only beads pushed toward the bar count. Each lower bead adds one. The single upper bead adds five.','Sağdaki çubuktan başla. Sadece ortadaki çizgiye yaslanan boncuklar sayılır. Alttaki her boncuk bir, üstteki tek boncuk beş ekler.')]
+ const brief=tr(concepts[id]?.[0]||simple[id]||l.body),body=tr(l.body)
+ const chunks=brief.split(/(?<=[.!])\s+(?=[A-ZÇĞİÖŞÜ0-9])/u)
+ const context=lessonContexts[l.group.id]?.split('|')[Number(turkish)]||tr(l.group.desc)
+ if(id===160)return [say('Subtraction can measure distance. Counting up in small jumps works even when taking away feels difficult.','Çıkarma uzaklığı ölçebilir. Sayıları çıkarmak zor geldiğinde küçük adımlarla ileri sayabilirsin.'),say('Go from 28 to 30, then 40, then 43. The jumps add up to 2 + 10 + 3, so the distance is 15.','28’den 30’a, sonra 40’a ve 43’e git. Adımların toplamı 2 + 10 + 3 olduğundan uzaklık 15 olur.')]
+ if([2,6,19,81,98,146,211,225,229,245,253,269].includes(id))return [context,brief]
+ const intro=chunks[0].length<65?context+' '+chunks[0]:chunks[0]
+ return [intro,chunks.slice(1).join(' ')|| (brief!==body?body:tr(l.group.desc))]
+}
+function lessonIntro(id,story=false){
+ const l=lessons[id],m=models[id]
+ selected=l.group.subject;data.current=id;data.started=id;save()
+ show(0,'<article class="studio reader">'+navigation(l)+'<div id="book" data-verbatim></div></article>')
+ const box=get('book')
+ box.refresh=()=>lessonIntro(id,story)
+ const tr=s=>turkish?trLine(String(s)):String(s)
+ const words=lessonWords(l)
+ box.innerHTML='<h1 tabindex="-1">'+esc(tr(l.name))+'</h1><p>'+esc(words[+story])+'</p>'+(story?'<div class="sample"><div id="scene" inert></div><div id="caption"></div></div>':'')+'<footer>'+(story?'<button id="previous" class="plain">'+say('Back','Geri')+'</button>':'')+'<button class="primary" id="continue">'+(story?say('Open simulation','Simülasyonu aç'):say('Continue','Devam et'))+' →</button></footer>'
+ box.querySelector('h1').focus({preventScroll:true})
+ get('continue').onclick=()=>story?experiment(id):lessonIntro(id,true)
+ if(!story)return
+ get('previous').onclick=()=>lessonIntro(id)
+ const scene=get('scene'),caption=get('caption')
+ if(l.museum){
+ scene.innerHTML='<div class="wheelStory">'+['A','D','U'].map(a=>'<span>'+a+'</span>').join('')+'</div>'
+ caption.textContent=tr(l.museum.why);return
+ }
+ const beads=m.kind==='beads'
+ const v=beads?[id===0?2:m.start]:m.controls.map(c=>c.value)
+ if(beads)scene.innerHTML='<div id="board"></div>'
+ if(l.cryptoLab)scene.insertAdjacentHTML('afterend','<div hidden><div class="control"><input id="param0"></div></div>')
+ const paint=l.cryptoLab?mountCrypto(scene,l):m.kind==='lamp'?mountBench(scene,id,v,()=>{}):null
+ function frame(n){
+ const a=v.slice(),c=m.controls[0]
+ if(n&&beads)a[0]=id===0?7:Math.min(999,a[0]+1)
+ else if(n&&c){
+ const delta=c.step*Math.max(1,Math.round((c.max-c.min)/c.step/5))
+ a[0]=roundTo(a[0]+delta<=c.max?a[0]+delta:a[0]-delta)
+ }
+ if(id===32)a[0]=n?180:57.3
+ if(l.cryptoLab)a[0]=n
+ if(beads){
+ board(a[0],true)
+ caption.textContent=id===0?(n?say('5 + 2 = 7. The upper bead adds five.','5 + 2 = 7. Üst boncuk beş ekler.'):say('Two lower beads touch the stack. That makes 2.','Alttaki iki boncuk çizgiye yaslanır. Değer 2 olur.')):a[0]+' = '+Math.floor(a[0]/100)+' × 100 + '+Math.floor(a[0]/10)%10+' × 10 + '+a[0]%10
+ return
+ }
+ const [result,why,,p]=m.run(...a)
+ if(paint)paint(l.cryptoLab?n:a)
+ else scene.innerHTML=id===32?radPicture(a[0]):id===26?splitTriangle(a):l.prep?prepDraw(...p).svg:illustration(id,m.kind,a,p)||customScene(id,m.kind,a,p,n*.65)
+ const [summary,detail]=meaning(id,a,result,why,p)
+ caption.textContent=id===32?(n?say('Half a turn covers about 18.85 units. Divide by 6 to get π radians.','Yarım tur yaklaşık 18,85 birimdir. 6’ya bölünce π radyan elde edilir.'):say('The gold arc is as long as the green radius. 6 ÷ 6 = 1 radian.','Altın renkli yay ile yeşil yarıçap eşit uzunlukta. 6 ÷ 6 = 1 radyan.')):(c&&!l.cryptoLab?tr(c.name)+' '+a[0]+' → ':'')+tr(summary)+' · '+tr(detail)
+ }
+ frame(0)
+ let n=0
+ const toggle=document.createElement('button')
+ toggle.className='swapExample'
+ function flip(){if(!box.isConnected)return;n=1-n;frame(n);toggle.textContent=n?say('← First example','← İlk örnek'):say('Second example →','İkinci örnek →')}
+ toggle.textContent=say('Second example →','İkinci örnek →')
+ caption.after(toggle)
+ if(id===263){scene.removeAttribute('inert');scene.style.setProperty('pointer-events','auto','important');scene.onclick=()=>toggle.click()}
+ let timer
+ toggle.onclick=()=>{clearTimeout(timer);flip()}
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setTimeout(flip,3200)
+}
+function learn(id){lessonIntro(id)}
 function today(){
  const due=data.review?.week===week()?data.review.items.length-data.review.pos:data.done.length
  return `<div class="quick"><button onclick="practice()"><span>ϟ</span><div>Quick practice<small>6 questions · your pace</small></div>›</button><button onclick="review()"><span>↻</span><div>Weekly review<small>${due} questions ready</small></div>›</button><button onclick="progress()"><span>✓</span><div>My progress<small>${data.done.length} of ${lessons.length} lessons</small></div>›</button></div>`
@@ -1376,12 +1396,6 @@ function questionsFor(l){
 function previewTest(id){
  const g=groups[id]
  panel(0,g.name,g.list.map(l=>'<h3>'+l.name+'</h3>'+questionsFor(l)+'<button class="plain" onclick="learn('+l.id+')">Open lesson →</button>').join(''),'library()','All lessons')
-}
-function navigation(l){
- const section=l.group.list
- const at=section.indexOf(l)
- const next=successor(l.id)
- return `<div class="flex space crumb"><button class="plain" onclick="library()">← All lessons</button><select aria-label="Choose a lesson" onchange="learn(Number(this.value))">${section.map((v,i)=>'<option value="'+v.id+'" '+(at===i?'selected':'')+'>'+(i+1)+'. '+v.name+'</option>').join('')}</select>${next?'<button class="plain" onclick="learn('+next.id+')">Next lesson →</button>':''}</div>`
 }
 function peekLesson(l){
  return preview?`<section class="card panel"><div class="label">Pip preview</div><h3>Inside the lesson checks</h3>${questionsFor(l)}<button onclick="previewTest(${l.group.id})">Preview entire chapter</button></section>`:''
@@ -2765,7 +2779,7 @@ function artTouch(id,m,v,set,scene){
  const angle=k==='circle'||id===50
  scene.style.touchAction='pan-y'
  scene.style.cursor=flip?'pointer':'ew-resize'
- if(id===26)scene.style.touchAction='none';const info=scene.parentElement.querySelector('small')||document.createElement('small')
+ if(angle||[26,30].includes(id)||['point','vertex','slope','line'].includes(lessons[id].prep))scene.style.touchAction='none';const info=scene.parentElement.querySelector('small')||document.createElement('small')
  info.textContent=id===26?'Drag the top dot up or the bottom dot sideways.':id===87?'Tap a bit to flip it.':k==='trace'?'Tap to step through the program.':k==='gate'?'Tap the upper or lower input.':id===126?'Tap to send a click.':flip?'Tap to switch.':angle?'Drag around the center.':'Drag left or right to change '+c.name.toLowerCase()+'.'
  scene.after(info)
  function move(e){
@@ -2903,7 +2917,7 @@ function switchPit(on){
  languageBtn.value=on?'tr':'en'
  document.title=on?'Pit · Öğrenme stüdyosu':'Pit · Learning Studio'
  try{localStorage.setItem('pit-language',languageBtn.value)}catch{}
- localizePit(document.body);get('forecast')?.refresh?.();get('exhibit')?.refresh?.()
+ localizePit(document.body);get('scene')?.refreshLive?.();get('book')?.refresh?.();get('exhibit')?.refresh?.()
  observePit()
 }
 languageBtn.onchange=()=>switchPit(languageBtn.value==='tr')
@@ -3256,9 +3270,9 @@ function typeEnigma(wheels,letter){
 function openMuseum(l){
  const {id,group}=l,{k,prompt,options,goal,why}=l.museum
  selected=group.subject;data.current=id;data.started=id;save()
- show(0,'<article class="studio museum">'+navigation(l)+'<div class="titleRow"><div><small>'+group.name+'</small><h1>'+l.name+'</h1></div></div><p class="intro">'+l.body+'</p><section id="exhibit" data-verbatim></section>'+pathway(l)+'</article>')
+ show(0,'<article class="studio museum">'+navigation(l)+'<div class="titleRow"><div><small>'+group.name+'</small><h1>'+l.name+'</h1></div></div><p class="intro">'+l.body+'</p><section id="exhibit" data-verbatim></section></article>')
  const box=get('exhibit'),tr=s=>turkish?lookup(s):s
- let pick=null,files=new Set(),file=-1,solved=!!data.explored?.includes(id),trace=0,wheels,history=[]
+ let pick=options[0],files=new Set(),file=-1,solved=!!data.explored?.includes(id),trace=0,wheels,history=[]
  const order=options.slice()
  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
  const abc=rotorLetters,start=k===2?'ADU':'AAA'
@@ -3281,8 +3295,7 @@ function openMuseum(l){
  '<div class="tapes" aria-live="polite"></div><div class="museumFoot"><small>'+say('A–Z · Rings AAA · Reflector B · No plug cables','A–Z · Halkalar AAA · Yansıtıcı B · Kablo yok')+'</small>'+button('reset','↺ '+say('Reset','Sıfırla'))+'</div>'
  }
  function paint(){
- box.innerHTML='<section class="museumAsk"><div class="forehead">'+say('Predict','Tahmin et')+'</div><strong>'+tr(prompt)+'</strong>'+(pick===null?'<div class="choices">'+order.map((s,i)=>button('pick'+i,tr(s))).join('')+'</div>':'<p><b>'+ (pick===options[0]?say('Correct. ','Doğru. '):say('Answer · ','Yanıt · '))+tr(options[0])+'</b>　'+tr(why)+'</p>')+'</section>'+
- (pick===null?'':'<div class="museumGoal">'+tr(goal)+'</div>'+(k===3?archive():panel())+'<div class="museumEnd"><span id="museumCount"></span><button class="primary" data-cmd="quiz">'+say('Check my skills →','Kendimi sına →')+'</button></div><details class="references"><summary>'+say('Museum sources','Müze kaynakları')+'</summary><a href="https://www.cryptomuseum.com/crypto/enigma/wiring.htm" target="_blank" rel="noopener">Crypto Museum</a> · <a href="https://aw.gov.pl/en/history/enigma-decryption/183%2CEnigma-decryption.html" target="_blank" rel="noopener">Polish Foreign Intelligence Agency</a> · <a href="https://bletchleypark.org.uk/wp-content/uploads/record_attachments/1800.pdf" target="_blank" rel="noopener">Bletchley Park</a></details>')
+ box.innerHTML='<p class="intro">'+tr(why)+'</p>'+(pick===null?'':'<div class="museumGoal">'+tr(goal)+'</div>'+(k===3?archive():panel())+'<div class="museumEnd"><span id="museumCount"></span><button class="primary" data-cmd="quiz">'+say('Check my skills →','Kendimi sına →')+'</button></div><details class="references"><summary>'+say('Museum sources','Müze kaynakları')+'</summary><a href="https://www.cryptomuseum.com/crypto/enigma/wiring.htm" target="_blank" rel="noopener">Crypto Museum</a> · <a href="https://aw.gov.pl/en/history/enigma-decryption/183%2CEnigma-decryption.html" target="_blank" rel="noopener">Polish Foreign Intelligence Agency</a> · <a href="https://bletchleypark.org.uk/wp-content/uploads/record_attachments/1800.pdf" target="_blank" rel="noopener">Bletchley Park</a></details>')
  if(pick!==null){
  update()
  const engine=box.querySelector('.engine')
