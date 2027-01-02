@@ -235,9 +235,9 @@ main .pages{overflow:clip}
 .pages #sheet{box-sizing:border-box}
 .pages #sheet .stageGrid{max-width:100%}
 .pages #sheet #board .board{width:min(370px,100%)}
-.historySource{display:inline-block;margin:16px auto;color:#bfabe5;font-size:14px}.pages #sheet>p{white-space:pre-line}.pages #sheet .runningArt svg,.pages #sheet .runningArt svg *{transition:none!important;animation:none!important}.pages .transport input{min-width:0}.pages #sheet .transport{padding:6px 10px}.pages #sheet .transport button{min-width:94px}.pages.pageLab #sheet>p{font-size:17px}.pages #sheet .noteBlock{line-height:1.45}.pages #sheet .transport select{background:#221936;color:#f1ebff}.pages #sheet .runningArt svg{width:100%}#still.runningArt svg{filter:invert(.97) hue-rotate(175deg)}#still.runningArt svg text{fill:#203848}.pages .runningArt+small{display:none}.pipSigma{display:block;width:100%;height:auto;overflow:visible}.panel .pip{width:min(220px,53vw)}.hero .heroBot{transform:none;animation:none}.pipEye{transform-box:fill-box;transform-origin:center}
-@media(prefers-reduced-motion:no-preference){.pipFloat{animation:pipGlide 4.8s ease-in-out infinite}.pipEye{animation:pipBlinkBoth 6s ease-in-out infinite}.buddy:hover .pipSigma{transform:rotate(-7deg);transition:transform .25s}
-@keyframes pipGlide{0%,100%{transform:translateY(1px)}50%{transform:translateY(-6px)}}@keyframes pipBlinkBoth{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.09)}}}
+.historySource{display:inline-block;margin:16px auto;color:#bfabe5;font-size:14px}.pages #sheet>p{white-space:pre-line}.pages #sheet .runningArt svg,.pages #sheet .runningArt svg *{transition:none!important;animation:none!important}.pages .transport input{min-width:0}.pages #sheet .transport{padding:6px 10px}.pages #sheet .transport button{min-width:94px}.pages.pageLab #sheet>p{font-size:17px}.pages #sheet .noteBlock{line-height:1.45}.pages #sheet .transport select{background:#221936;color:#f1ebff}.pages #sheet .runningArt svg{width:100%}#still.runningArt svg{filter:invert(.97) hue-rotate(175deg)}#still.runningArt svg text{fill:#203848}.pages .runningArt+small{display:none}.pipCam{display:block;width:100%;height:auto;overflow:visible}.panel .pip{width:min(220px,53vw);margin:auto}.hero .heroBot{transform:none;animation:none}.pipEye,.pipFloat,.pipFace{transform-box:fill-box;transform-origin:center}.pipReaction{display:inline-block;width:clamp(45px,8vh,74px);vertical-align:middle;margin-right:8px}.pipShow{text-align:center}.pipShow button{padding:7px 11px;margin:3px;font-size:14px}.pipShow button[aria-pressed=true]{background:#bfa6ff;color:#161129}.pipCam.oops .pipFace{transform:translateY(5px)}.pipCam.focus .pipFloat{transform:rotate(-8deg)}
+@media(prefers-reduced-motion:no-preference){.pipCam.hi .pipFloat{animation:pipGlide 4.8s ease-in-out infinite}.pipCam.hi .pipEye{animation:pipBlinkBoth 5s ease-in-out infinite}.pipCam.win .pipFloat,.pipCam.yay .pipFloat{animation:pipHop .76s ease-out}.pipCam.oops .pipFloat{animation:pipDip .86s ease-in-out}.pipCam.oops .pipFace{animation:pipDrop .85s ease-out}.buddy:hover .pipEye{transform:scaleY(.28)}.buddy:hover .pipCam{transform:rotate(-8deg)}
+@keyframes pipGlide{50%{transform:translateY(-7px)}}@keyframes pipBlinkBoth{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.09)}}@keyframes pipHop{20%{transform:translateY(6px) scale(1.07,.9)}50%{transform:translateY(-24px) rotate(9deg)}78%{transform:rotate(-5deg)}}@keyframes pipDip{40%{transform:translateY(13px) rotate(9deg)}80%{transform:rotate(-4deg)}}@keyframes pipDrop{0%{transform:translateY(-4px)}45%{transform:translateY(12px)}}}
 </style>
 <div id="notice"></div><header><div><button class="brand" onclick="home()"><svg width="36" height="36" viewBox="0 0 36 36" fill="#fa6326"><rect x="2" y="2" width="32" height="32" rx="11"/><path d="M12 26V10H20A6 6 0 0 1 20 22H12" fill="none" stroke="#f7f8f0" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="27" r="2.6" fill="#f3c587"/></svg>Pit</button><nav></nav><div class="flex"><select id="pitLanguage" aria-label="Language / Dil" title="Language / Dil"><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option></select><span class="streak"><svg width="22" height="24" viewBox="0 0 24 26"><path fill="#fc6628" d="M4 9Q4 14 7 13Q14 7 11 1Q19 4 18 12L21 9Q27 24 12 25Q-1 24 4 9"/><path fill="#ffd45b" d="M12 14Q4 23 12 24Q19 23 12 14"/></svg> <span id="days"></span></span><span id="mascot"></span></div></div></header><div data-verbatim style="text-align:right;padding:5px 4%;font-size:13px;color:#315f56" id="saveInfo" role="status">…</div><main></main>
 <script>
@@ -546,7 +546,7 @@ function ask(){
  }
  if(value!==answer){
  s.tried=true;rememberQuiz();save()
- msg.innerHTML=`<div class="feedback">Try again. ${s.kind==='drill'?esc(s.items[s.pos][2]||'Break the problem into smaller steps.'):esc(reason||feedback(l,value,answer,q))}</div>`
+ msg.innerHTML=`<div class="feedback">${pipReaction("oops")}Try again. ${s.kind==='drill'?esc(s.items[s.pos][2]||'Break the problem into smaller steps.'):esc(reason||feedback(l,value,answer,q))}</div>`
  return
  }
  s.accepted=true
@@ -558,7 +558,7 @@ function ask(){
  let last=s.pos===s.items.length
  if(last)complete();rememberQuiz()
  record()
- msg.innerHTML=`<div class="feedback good">Correct! ${esc(answer)} ${s.caseId!=null?esc(s.items[s.pos-1][2]):""}</div><button class="primary" onclick="advance()">${last?'See results':'Next question'} →</button>`
+ msg.innerHTML=`<div class="feedback good">${pipReaction("win")}Correct! ${esc(answer)} ${s.caseId!=null?esc(s.items[s.pos-1][2]):""}</div><button class="primary" onclick="advance()">${last?'See results':'Next question'} →</button>`
  if(s.kind!=='drill'&&models[id]){
  const open=document.createElement('button')
  open.textContent='Explore this model'
@@ -849,20 +849,34 @@ function arrow(x,y,u,v,c=blue,w=4){
  return line(x,y,u,v,c,w)+[-.5,.5].map(a=>line(u,v,u-10*cos(t+a),v-10*sin(t+a),c,w)).join('')
 }
 function bot(mood='hi'){
- const shape="M45 11H192Q207 11 207 26V64Q207 76 195 76H183Q176 76 170 65H114L153 95Q165 105 153 117L112 151H170Q175 138 185 138H195Q207 138 207 150V185Q207 200 192 200H44Q28 200 28 184V168Q28 159 37 152L91 106L36 61Q28 55 28 45V28Q28 11 45 11Z"
- const eye=x=>mood==='win'?`<path d="M${x-9} 44q9-18 18 0" fill="none" stroke="#1b1039" stroke-width="7"/>`:`<g class="pipEye"><ellipse cx="${x}" cy="38" rx="13" ry="16" fill="#fffaf0"/><ellipse cx="${x+1}" cy="39" rx="9.5" ry="12" fill="#1b1039"/><circle cx="${x-2}" cy="34" r="4" fill="white"/></g>`
- return `<svg class="pipSigma" viewBox="-4 -6 248 246" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
- <ellipse cx="119" cy="228" rx="70" ry="6" fill="#090619" opacity=".45"/>
- <g class="pipFloat"><path d="${shape}" transform="translate(0 9)" stroke="#100922" stroke-width="10" fill="#5431ad"/>
- <path d="${shape}" stroke="#100922" stroke-width="10" fill="#a981ff"/>
- <path d="${shape}" fill="#a981ff"/>
- <path d="M36 32Q36 19 48 19H179M37 168L99 115M122 157H173" fill="none" stroke="#e6d5ff" stroke-width="5"/>
- <path d="M33 177Q34 191 48 191H190Q200 191 202 178V186Q202 196 191 196H45Q33 196 33 185Z" fill="#8857ea"/>
- ${eye(83)}${eye(146)}
- <path d="M104 45Q114 57 125 45" fill="none" stroke="#24113e" stroke-width="5"/>
- <path d="M57 51h8M164 51h8" stroke="#ffafc4" stroke-width="7"/>
- <path d="M197 81Q201 102 222 106Q201 110 197 131Q193 110 172 106Q193 102 197 81Z" stroke="#170e2c" stroke-width="6" fill="#ffcc50"/>
+ const happy=mood==='win'||mood==='yay',sad=mood==='oops',focus=mood==='focus'
+ const eye=x=>happy||focus?`<path d="M${x-10} 113 ${focus?'l18 4 -18 4':'q10-22 20 0'}" transform="${focus&&x>120?'translate(292 0) scale(-1 1)':''}" stroke="#83f9ff" stroke-width="9" fill="none"/>`:`<g class="pipEye" transform="rotate(${sad?(x<120?24:-24):0} ${x} 112)"><rect x="${x-9}" y="${sad?105:93}" width="18" height="${sad?18:32}" rx="9" fill="#7ef6ff"/><circle cx="${x-3}" cy="${sad?111:101}" r="4" fill="white"/></g>`
+ return `<svg class="pipCam ${mood}" viewBox="0 0 240 226" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="120" cy="213" rx="70" ry="6" fill="#090619" opacity=".45"/>
+ <g class="pipFloat">
+ <g stroke="#100b25" stroke-width="7"><rect x="34" y="39" width="40" height="26" rx="10" fill="#ffbe44"/>
+ <path d="M65 60L82 29Q85 24 94 24H146Q155 24 158 29L175 60" fill="#a98bff"/>
+ <rect x="12" y="54" width="216" height="129" rx="29" fill="#6841bf"/></g>
+ <rect x="16" y="58" width="208" height="108" rx="25" fill="#9971f4"/>
+ <path d="M25 85Q25 67 44 67H70M94 34H146" stroke="#e3d6ff" stroke-width="6" fill="none"/>
+ <rect x="186" y="70" width="29" height="19" rx="6" fill="#fff4bf" stroke="#3a265c" stroke-width="5"/>
+ <circle cx="37" cy="92" r="7" fill="${sad?'#ff9676':'#61ffc6'}"/>
+ <path d="M28 123h17l-10 10 10 10H28" transform="translate(72) scale(-1 1)" fill="none" stroke="#eae1ff" stroke-width="5"/>
+ <path d="M201 119v24M212 119v24" stroke="#57359f" stroke-width="5"/>
+ <circle cx="120" cy="121" r="74" fill="#4e377d" stroke="#130d28" stroke-width="7"/>
+ <circle cx="120" cy="116" r="69" fill="#b7abff"/><circle cx="120" cy="116" r="61" fill="#16132e" stroke="#382960" stroke-width="6"/>
+ <path d="M72 96Q84 67 117 65" fill="none" stroke="#413765" stroke-width="7"/>
+ <g class="pipFace">${eye(94)}${eye(146)}
+ ${happy?'<path d="M100 130H140Q137 153 120 153Q103 153 100 130" fill="#ff91b6"/><path d="M108 144Q120 137 132 144Q120 157 108 144" fill="#ffdaeb"/>':`<path d="${sad?'M108 145Q120 133 132 145':focus?'M111 137H129':'M106 134Q120 150 134 134'}" stroke="#9dfbff" stroke-width="7" fill="none"/>`}
+ <path d="M81 131h9M150 131h9" stroke="#ff99bf" stroke-width="7"/></g>
+ ${happy?'<path d="M194 5Q197 25 217 28Q197 31 194 51Q191 31 171 28Q191 25 194 5M27 9L31 20 42 24 31 28 27 39 23 28 12 24 23 20Z" stroke="#271733" stroke-width="4" fill="#ffda60"/>':''}
  </g></svg>`
+}
+function pipReaction(mood){return '<span class="pipReaction">'+bot(mood)+'</span>'}
+function pipPose(button,mood){
+ const panel=button.closest('.pipShow')
+ panel.querySelector('.pip').innerHTML=bot(mood)
+ panel.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)))
 }
 const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 function diagram(kind,p){
@@ -990,7 +1004,7 @@ function experiment(id){
  <div class="knobs">${options}${id===120?'<button id="train">Train once</button> <button id="autoTrain">Keep training</button>':''}
  ${isBoard?'<p>Tap beads to move them. Only the stack against the bar counts.</p>':''}
  <button class="plain" id="resetModel">↺ Reset</button><button id="expand" title="Toggle full screen">⛶ &nbsp; Full screen</button></div>
- <div class="taskCard"><div class="forehead">Your turn</div><div class="flex"><div id="coach">${bot()}</div><strong>${esc(m.goal)}</strong></div>
+ <div class="taskCard"><div class="forehead">Your turn</div><div class="flex"><div id="coach">${bot("focus")}</div><strong>${esc(m.goal)}</strong></div>
  <details class="hint"><summary>Hint</summary><div id="hint"></div></details>
  <div id="status" role="status"></div><button class="primary" id="evaluate" disabled>Check my skills →</button></div>
  </div></div>
@@ -1966,7 +1980,7 @@ function checkCard(l,q,scored,next,leave=library,variant=null){
  submitted=true
  const ok=opts.length?s===c.answer:Math.abs(num(s)-num(c.answer))<1e-5
  scored(ok)
- response.innerHTML=`<div class="${ok?'right':'wrong'}">${ok?'✓ '+say('Correct','Doğru'):'× '+esc(s)+'　→　'+esc(c.answer)}</div><div id="proof"></div>`
+ response.innerHTML=`<div class="${ok?'right':'wrong'}">${pipReaction(ok?"win":"oops")}${ok?'✓ '+say('Correct','Doğru'):'× '+esc(s)+'　→　'+esc(c.answer)}</div><div id="proof"></div>`
  const proof=get('proof')
  const explain=()=>{
  if(!proof.isConnected)return
@@ -2048,7 +2062,7 @@ function mentor(){
  return `<button class="buddy" aria-label="Meet Pip" onclick="meet()">${bot()}</button>`
 }
 function meet(){
- panel(0,'Meet Pip',`<div class="pip">${bot('win')}</div><div data-verbatim><p>${say("I’m Pip! My shape is the Greek capital letter sigma, Σ. In math, I mean “add these up.”","Ben Pip! Şeklim Yunancadaki büyük sigma harfi, Σ. Matematikte “bunları topla” anlamına gelirim.")}</p></div><button class="primary" onclick="home()">Explore the learning path →</button> <button onclick="togglePreview()">${preview?"Exit":"Enter"} preview</button>`)
+ panel(0,'Meet Pip',`<div class="pipShow" data-verbatim><div class="pip">${bot()}</div>${[["hi","Hello","Selam"],["focus","Thinking","Düşünceli"],["oops","Oops","Eyvah"],["win","Happy","Mutlu"]].map(([m,en,tr])=>`<button aria-pressed="${m==="hi"}" onclick="pipPose(this,\'${m}\')">${say(en,tr)}</button>`).join("")}</div><div data-verbatim><p>${say("I’m Pip, your camera coach. Tap a mood to see how I react.","Ben Pip, kamera şeklindeki yardımcınım. Nasıl tepki verdiğimi görmek için bir duygu seç.")}</p></div><button class="primary" onclick="home()">Explore the learning path →</button> <button onclick="togglePreview()">${preview?"Exit":"Enter"} preview</button>`)
 }
 const javaMode=location.hostname==='127.0.0.1'&&location.port==='18427'
 function trainer(){
@@ -2118,7 +2132,7 @@ function interactions(id,m,params,change){
  }
 }
 function wordLab(){
- lab('Build a tiny word predictor',`<div class="mission"><div id="coach">${bot()}</div>Teach the model two possible endings for the same word. Change the counts and watch its prediction shift.</div>
+ lab('Build a tiny word predictor',`<div class="mission"><div id="coach">${bot("focus")}</div>Teach the model two possible endings for the same word. Change the counts and watch its prediction shift.</div>
  <p>Each neighboring pair of words adds one vote. This model uses only the last word for context. You can inspect every vote.</p>
  <label>Training text<textarea id="sample" maxlength="4000" rows="4">our robot learns fast our robot learns slowly our robot learns fast our robot explores space</textarea></label>
  <div class="flex"><label>Start word <select id="first"></select></label><button id="restart">Start over</button></div>
@@ -2279,7 +2293,7 @@ function teachGeometry(id){
  const l=lessons[id], [title,body,name,min,max,start,step,draw,bridge]=geometry[id-23]
  selected=l.group.subject
  data.current=id;data.started=id;save()
- show(0,navigation(l)+`<div class="workbench"><div class="guide"><div class="label">Geometry & π · Explore</div><h1>${title}</h1><p class="intro">${body}</p></div><div class="machine"><div class="display"><div id="illustration"></div><div id="reading"></div></div><div class="controls"><div class="control"><label for="demo">${name} <b id="measure"></b></label><input id="demo" type="range" min="${min}" max="${max}" step="${step}" value="${start}"></div><p id="explain"></p></div></div></div><div class="mission end"><div id="coach">${bot()}</div><div class="grow">${bridge}</div></div><div class="flex end"><button class="primary" onclick="experiment(${id})">Try the model →</button><button onclick="library('Geometry')">All geometry lessons</button></div>${peekLesson(l)}`)
+ show(0,navigation(l)+`<div class="workbench"><div class="guide"><div class="label">Geometry & π · Explore</div><h1>${title}</h1><p class="intro">${body}</p></div><div class="machine"><div class="display"><div id="illustration"></div><div id="reading"></div></div><div class="controls"><div class="control"><label for="demo">${name} <b id="measure"></b></label><input id="demo" type="range" min="${min}" max="${max}" step="${step}" value="${start}"></div><p id="explain"></p></div></div></div><div class="mission end"><div id="coach">${bot("focus")}</div><div class="grow">${bridge}</div></div><div class="flex end"><button class="primary" onclick="experiment(${id})">Try the model →</button><button onclick="library('Geometry')">All geometry lessons</button></div>${peekLesson(l)}`)
  const slider=get('demo')
  slider.oninput=()=>{
  const [drawing,result,text]=draw(+slider.value)
